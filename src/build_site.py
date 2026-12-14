@@ -26,7 +26,7 @@ SITE = {
         # {"label": "LinkedIn", "url": "https://www.linkedin.com/in/christopher-galaviz/"},
         # {"label": "X", "url": "https://x.com/topherHoops"},
     ],
-    "repo": "",  # e.g. "https://github.com/christopher-g-0327/draft-model"
+    "repo": "",  # e.g. "https://github.com/topherHoops/draft-model"
 }
 BOARD_ROWS = 300  # how many players to put on the site
 
