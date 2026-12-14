@@ -1,0 +1,4 @@
+data/raw/
+outputs/model.pkl
+__pycache__/
+.venv/

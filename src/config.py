@@ -1,0 +1,38 @@
+"""Shared settings for the college-to-NBA draft model."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data" / "raw"
+PROCESSED = ROOT / "data" / "processed"
+OUTPUTS = ROOT / "outputs"
+for p in (RAW, PROCESSED, OUTPUTS):
+    p.mkdir(parents=True, exist_ok=True)
+
+# Draft classes used for modeling. 2022 is the last class with four full
+# NBA seasons finished (2022-23 through 2025-26).
+FIRST_DRAFT = 2010
+LAST_DRAFT = 2022
+
+# Time-based split: train on older drafts, test on newer ones.
+TRAIN_DRAFTS = range(2010, 2019)   # 2010-2018
+TEST_DRAFTS = range(2019, 2023)    # 2019-2022
+
+# Outcome window: the first N NBA seasons after the draft.
+OUTCOME_SEASONS = 4
+# Primary target. Each season's VORP is floored at 0 so a below-replacement rookie
+# who plays a lot isn't ranked below one who never plays. Raw "vorp_4yr" is kept for comparison.
+TARGET = "vorp_floor_4yr"
+ROTATION_MINUTES = 3000  # total minutes in first 4 seasons to count as a "rotation player"
+
+# Current college season for the live big board (2026-27 season = 2027).
+CURRENT_SEASON = 2027
+BOARD_MIN_GAMES = 5
+BOARD_MIN_MINUTES_PCT = 40.0  # Barttorvik Min% (share of team minutes)
+# Early-season shrinkage: a player's current stats get weight games / (games + SHRINK_GAMES),
+# and the rest goes to the typical full-season line for his class and recruiting tier.
+# At 10, stats count 50% after 10 games and about 75% after 30.
+SHRINK_GAMES = 10
+
+# Be polite to Basketball Reference: it blocks clients above ~20 requests/minute.
+BREF_SLEEP_SECONDS = 4.0
+USER_AGENT = "Mozilla/5.0 (personal research project; draft model)"

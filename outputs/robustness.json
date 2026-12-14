@@ -1,0 +1,72 @@
+[
+  {
+    "target": "vorp_floor_4yr",
+    "label": "Floored VORP (main target)",
+    "metric": "rank corr",
+    "n_test": 194,
+    "draft_slot": 0.467,
+    "model": 0.407,
+    "blend": 0.498,
+    "blend_minus_slot": 0.031,
+    "ci_low": -0.03,
+    "ci_high": 0.1,
+    "blend_wins_share": 0.797,
+    "model_beats_slot_share": 0.201
+  },
+  {
+    "target": "vorp_4yr",
+    "label": "Raw VORP",
+    "metric": "rank corr",
+    "n_test": 194,
+    "draft_slot": 0.15,
+    "model": 0.354,
+    "blend": 0.288,
+    "blend_minus_slot": 0.138,
+    "ci_low": 0.061,
+    "ci_high": 0.2,
+    "blend_wins_share": 0.996,
+    "model_beats_slot_share": 0.99
+  },
+  {
+    "target": "bpm_per_minute",
+    "label": "Per-minute impact (BPM, 1,000+ min)",
+    "metric": "rank corr",
+    "n_test": 141,
+    "draft_slot": 0.114,
+    "model": 0.356,
+    "blend": 0.303,
+    "blend_minus_slot": 0.189,
+    "ci_low": 0.08,
+    "ci_high": 0.292,
+    "blend_wins_share": 0.998,
+    "model_beats_slot_share": 0.977
+  },
+  {
+    "target": "best_season_vorp",
+    "label": "Best single season",
+    "metric": "rank corr",
+    "n_test": 194,
+    "draft_slot": 0.464,
+    "model": 0.39,
+    "blend": 0.485,
+    "blend_minus_slot": 0.021,
+    "ci_low": -0.044,
+    "ci_high": 0.08,
+    "blend_wins_share": 0.683,
+    "model_beats_slot_share": 0.12
+  },
+  {
+    "target": "rotation_player",
+    "label": "Rotation player (yes/no)",
+    "metric": "AUC",
+    "n_test": 194,
+    "draft_slot": 0.818,
+    "model": 0.653,
+    "blend": 0.768,
+    "blend_minus_slot": -0.051,
+    "ci_low": -0.083,
+    "ci_high": -0.02,
+    "blend_wins_share": 0.005,
+    "model_beats_slot_share": 0.0
+  }
+]

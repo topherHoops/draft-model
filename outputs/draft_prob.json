@@ -1,0 +1,51 @@
+{
+  "best_model": "logistic",
+  "models": {
+    "logistic": {
+      "auc": 0.978,
+      "avg_precision": 0.531,
+      "top60_share": 0.59
+    },
+    "gbm": {
+      "auc": 0.976,
+      "avg_precision": 0.504,
+      "top60_share": 0.578
+    }
+  },
+  "n_train": 19396,
+  "n_train_drafted": 416,
+  "n_test": 8731,
+  "n_test_drafted": 184,
+  "freshmen_by_tier": [
+    {
+      "tier": "unrated",
+      "freshmen": 703,
+      "actually_drafted": 0.0,
+      "model_says": 0.001
+    },
+    {
+      "tier": "<90",
+      "freshmen": 402,
+      "actually_drafted": 0.015,
+      "model_says": 0.006
+    },
+    {
+      "tier": "90-95",
+      "freshmen": 53,
+      "actually_drafted": 0.226,
+      "model_says": 0.08
+    },
+    {
+      "tier": "95-98",
+      "freshmen": 40,
+      "actually_drafted": 0.425,
+      "model_says": 0.178
+    },
+    {
+      "tier": "98+",
+      "freshmen": 29,
+      "actually_drafted": 0.862,
+      "model_says": 0.499
+    }
+  ]
+}

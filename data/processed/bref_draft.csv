@@ -1,0 +1,779 @@
+draft_year,pick,bref_id,nba_name,college
+2010,1.0,walljo01,John Wall,Kentucky
+2010,2.0,turneev01,Evan Turner,Ohio State
+2010,3.0,favorde01,Derrick Favors,Georgia Tech
+2010,4.0,johnswe01,Wesley Johnson,Syracuse
+2010,5.0,couside01,DeMarcus Cousins,Kentucky
+2010,6.0,udohek01,Ekpe Udoh,Baylor
+2010,7.0,monrogr01,Greg Monroe,Georgetown
+2010,8.0,aminual01,Al-Farouq Aminu,Wake Forest
+2010,9.0,haywago01,Gordon Hayward,Butler
+2010,10.0,georgpa01,Paul George,Fresno State
+2010,11.0,aldrico01,Cole Aldrich,Kansas
+2010,12.0,henryxa01,Xavier Henry,Kansas
+2010,13.0,davised01,Ed Davis,UNC
+2010,14.0,pattepa01,Patrick Patterson,Kentucky
+2010,15.0,sandela01,Larry Sanders,VCU
+2010,16.0,babbilu01,Luke Babbitt,Nevada
+2010,17.0,serapke01,Kevin SÃ©raphin,
+2010,18.0,bledser01,Eric Bledsoe,Kentucky
+2010,19.0,bradlav01,Avery Bradley,Texas
+2010,20.0,anderja01,James Anderson,Oklahoma State
+2010,21.0,brackcr01,Craig Brackins,Iowa State
+2010,22.0,williel01,Elliot Williams,Memphis
+2010,23.0,booketr01,Trevor Booker,Clemson
+2010,24.0,jamesda01,Damion James,Texas
+2010,25.0,jonesdo02,Dominique Jones,South Florida
+2010,26.0,pondequ01,Quincy Pondexter,Washington
+2010,27.0,crawfjo02,Jordan Crawford,Xavier
+2010,28.0,vasqugr01,Greivis VÃ¡squez,Maryland
+2010,29.0,ortonda01,Daniel Orton,Kentucky
+2010,30.0,haywala01,Lazar Hayward,Marquette
+2010,31.0,pleisti01,Tibor PleiÃ,
+2010,32.0,pittmde01,Dexter Pittman,Texas
+2010,33.0,whiteha01,Hassan Whiteside,Marshall
+2010,34.0,johnsar02,Armon Johnson,Nevada
+2010,35.0,bjeline01,Nemanja Bjelica,
+2010,36.0,whitete01,Terrico White,Ole Miss
+2010,37.0,hobsoda01,Darington Hobson,New Mexico
+2010,38.0,rautian01,Andy Rautins,Syracuse
+2010,39.0,fieldla01,Landry Fields,Stanford
+2010,40.0,stephla01,Lance Stephenson,Cincinnati
+2010,41.0,varnaja01,Jarvis Varnado,Mississippi State
+2010,42.0,butleda03,Da'Sean Butler,West Virginia
+2010,43.0,ebankde01,Devin Ebanks,West Virginia
+2010,44.0,jordaje01,Jerome Jordan,Tulsa
+2010,45.0,prestpa01,PaulÃ£o Prestes,
+2010,46.0,lawalga01,Gani Lawal,Georgia Tech
+2010,47.0,galloti01,Tiny Gallon,Oklahoma
+2010,48.0,willila01,Latavious Williams,
+2010,49.0,richary01,Ryan Richards,
+2010,50.0,alabiso01,Solomon Alabi,Florida State
+2010,51.0,rollema01,Magnum Rolle,Louisiana Tech
+2010,52.0,haranlu01,Luke Harangody,Notre Dame
+2010,53.0,sypa01,Pape Sy,
+2010,54.0,warrewi01,Willie Warren,Oklahoma
+2010,55.0,evansje01,Jeremy Evans,Western Kentucky
+2010,56.0,ndiayha01,Hamady N'Diaye,Rutgers University
+2010,57.0,reidry01,Ryan Reid,Florida State
+2010,58.0,caracde01,Derrick Caracter,Texas-El Paso
+2010,59.0,robinst01,Stanley Robinson,UConn
+2010,60.0,collidw01,Dwayne Collins,Miami (FL)
+2011,1.0,irvinky01,Kyrie Irving,Duke
+2011,2.0,willide02,Derrick Williams,Arizona
+2011,3.0,kanteen01,Enes Freedom,
+2011,4.0,thomptr01,Tristan Thompson,Texas
+2011,5.0,valanjo01,Jonas ValanÄiÅ«nas,
+2011,6.0,veselja01,Jan VeselÃ½,
+2011,7.0,biyombi01,Bismack Biyombo,
+2011,8.0,knighbr03,Brandon Knight,Kentucky
+2011,9.0,walkeke02,Kemba Walker,UConn
+2011,10.0,fredeji01,Jimmer Fredette,BYU
+2011,11.0,thompkl01,Klay Thompson,Washington State
+2011,12.0,burksal01,Alec Burks,Colorado
+2011,13.0,morrima02,Markieff Morris,Kansas
+2011,14.0,morrima03,Marcus Morris,Kansas
+2011,15.0,leonaka01,Kawhi Leonard,San Diego State
+2011,16.0,vucevni01,Nikola VuÄeviÄ,USC
+2011,17.0,shumpim01,Iman Shumpert,Georgia Tech
+2011,18.0,singlch01,Chris Singleton,Florida State
+2011,19.0,harrito02,Tobias Harris,Tennessee
+2011,20.0,motiedo01,Donatas MotiejÅ«nas,
+2011,21.0,smithno01,Nolan Smith,Duke
+2011,22.0,farieke01,Kenneth Faried,Morehead State University
+2011,23.0,mirotni01,Nikola MirotiÄ,
+2011,24.0,jacksre01,Reggie Jackson,Boston College
+2011,25.0,brookma01,MarShon Brooks,Providence
+2011,26.0,hamiljo02,Jordan Hamilton,Texas
+2011,27.0,johnsja02,JaJuan Johnson,Purdue
+2011,28.0,coleno01,Norris Cole,Cleveland State University
+2011,29.0,josepco01,Cory Joseph,Texas
+2011,30.0,butleji01,Jimmy Butler,Marquette
+2011,31.0,bogdabo02,Bojan BogdanoviÄ,
+2011,32.0,harpeju01,Justin Harper,Richmond
+2011,33.0,singlky01,Kyle Singler,Duke
+2011,34.0,macksh01,Shelvin Mack,Butler
+2011,35.0,honeyty01,Tyler Honeycutt,UCLA
+2011,36.0,willijo03,Jordan Williams,Maryland
+2011,37.0,thomptr02,Trey Thompkins,Georgia
+2011,38.0,parsoch01,Chandler Parsons,Florida
+2011,39.0,tylerje01,Jeremy Tyler,
+2011,40.0,leuerjo01,Jon Leuer,Wisconsin
+2011,41.0,morrida01,Darius Morris,Michigan
+2011,42.0,bertada01,DÄvis BertÄns,
+2011,43.0,leema01,Malcolm Lee,UCLA
+2011,44.0,jenkich01,Charles Jenkins,Hofstra
+2011,45.0,harrejo01,Josh Harrellson,Kentucky
+2011,46.0,goudean01,Andrew Goudelock,College of Charleston
+2011,47.0,leslitr01,Travis Leslie,Georgia
+2011,48.0,bensoke02,Keith Benson,Oakland
+2011,49.0,selbyjo01,Josh Selby,Kansas
+2011,50.0,allenla01,Lavoy Allen,Temple
+2011,51.0,diebljo01,Jon Diebler,Ohio State
+2011,52.0,macklve01,Vernon Macklin,Florida
+2011,53.0,liggide01,DeAndre Liggins,Kentucky
+2011,54.0,macvami01,Milan MaÄvan,
+2011,55.0,mooreet01,E'Twaun Moore,Purdue
+2011,56.0,maduach01,Chukwudiebere Maduabum,
+2011,57.0,ngombta01,Tanguy Ngombo,
+2011,58.0,majokat01,Ater Majok,
+2011,59.0,hangaad01,ÃdÃ¡m Hanga,
+2011,60.0,thomais02,Isaiah Thomas,Washington
+2012,1.0,davisan02,Anthony Davis,Kentucky
+2012,2.0,kiddgmi01,Michael Kidd-Gilchrist,Kentucky
+2012,3.0,bealbr01,Bradley Beal,Florida
+2012,4.0,waitedi01,Dion Waiters,Syracuse
+2012,5.0,robinth01,Thomas Robinson,Kansas
+2012,6.0,lillada01,Damian Lillard,Weber State
+2012,7.0,barneha02,Harrison Barnes,UNC
+2012,8.0,rosste01,Terrence Ross,Washington
+2012,9.0,drumman01,Andre Drummond,UConn
+2012,10.0,riverau01,Austin Rivers,Duke
+2012,11.0,leoname01,Meyers Leonard,Illinois
+2012,12.0,lambje01,Jeremy Lamb,UConn
+2012,13.0,marshke01,Kendall Marshall,UNC
+2012,14.0,hensojo01,John Henson,UNC
+2012,15.0,harklma01,Maurice Harkless,St. John's
+2012,16.0,whitero03,Royce White,Iowa State
+2012,17.0,zellety01,Tyler Zeller,UNC
+2012,18.0,joneste01,Terrence Jones,Kentucky
+2012,19.0,nichoan01,Andrew Nicholson,St. Bonaventure
+2012,20.0,fournev01,Evan Fournier,
+2012,21.0,sullija01,Jared Sullinger,Ohio State
+2012,22.0,melofa01,Fab Melo,Syracuse
+2012,23.0,jenkijo01,John Jenkins,Vanderbilt
+2012,24.0,cunnija01,Jared Cunningham,Oregon State
+2012,25.0,wroteto01,Tony Wroten,Washington
+2012,26.0,plumlmi01,Miles Plumlee,Duke
+2012,27.0,moultar01,Arnett Moultrie,Mississippi State
+2012,28.0,jonespe01,Perry Jones,Baylor
+2012,29.0,teaguma01,Marquis Teague,Kentucky
+2012,30.0,ezelife01,Festus Ezeli,Vanderbilt
+2012,31.0,tayloje03,Jeff Taylor,Vanderbilt
+2012,32.0,satorto01,TomÃ¡Å¡ SatoranskÃ½,
+2012,33.0,jamesbe01,Bernard James,Florida State
+2012,34.0,crowdja01,Jae Crowder,Marquette
+2012,35.0,greendr01,Draymond Green,Michigan State
+2012,36.0,johnsor01,Orlando Johnson,UC Santa Barbara
+2012,37.0,acyqu01,Quincy Acy,Baylor
+2012,38.0,millequ01,Quincy Miller,Baylor
+2012,39.0,middlkh01,Khris Middleton,Texas A&M
+2012,40.0,bartowi01,Will Barton,Memphis
+2012,41.0,tayloty01,Tyshawn Taylor,Kansas
+2012,42.0,lambdo01,Doron Lamb,Kentucky
+2012,43.0,scottmi01,Mike Scott,Virginia
+2012,44.0,engliki01,Kim English,Missouri
+2012,45.0,hamilju01,Justin Hamilton,LSU
+2012,46.0,milleda01,Darius Miller,Kentucky
+2012,47.0,murphke01,Kevin Murphy,Tennessee Technological University
+2012,48.0,papanko01,Kostas Papanikolaou,
+2012,49.0,oquinky01,Kyle O'Quinn,Norfolk State
+2012,50.0,turkyiz01,Ä°zzet TÃ¼rkyÄ±lmaz,
+2012,51.0,josepkr01,Kris Joseph,Syracuse
+2012,52.0,kuzmiog01,Ognjen KuzmiÄ,
+2012,53.0,aldemfu01,Furkan Aldemir,
+2012,54.0,shengto01,Tornike Shengelia,
+2012,55.0,johnsda03,Darius Johnson-Odom,Marquette
+2012,56.0,zubcito01,Tomislav ZubÄiÄ,
+2012,57.0,karamil01,Ä°lkan Karaman,
+2012,58.0,hummero01,Robbie Hummel,Purdue
+2012,59.0,denmoma01,Marcus Denmon,Missouri
+2012,60.0,sacrero01,Robert Sacre,Gonzaga
+2013,1.0,bennean01,Anthony Bennett,UNLV
+2013,2.0,oladivi01,Victor Oladipo,Indiana
+2013,3.0,porteot01,Otto Porter Jr.,Georgetown
+2013,4.0,zelleco01,Cody Zeller,Indiana
+2013,5.0,lenal01,Alex Len,Maryland
+2013,6.0,noelne01,Nerlens Noel,Kentucky
+2013,7.0,mclembe01,Ben McLemore,Kansas
+2013,8.0,caldwke01,Kentavious Caldwell-Pope,Georgia
+2013,9.0,burketr01,Trey Burke,Michigan
+2013,10.0,mccolcj01,CJ McCollum,Lehigh
+2013,11.0,cartemi01,Michael Carter-Williams,Syracuse
+2013,12.0,adamsst01,Steven Adams,Pitt
+2013,13.0,olynyke01,Kelly Olynyk,Gonzaga
+2013,14.0,muhamsh01,Shabazz Muhammad,UCLA
+2013,15.0,antetgi01,Giannis Antetokounmpo,
+2013,16.0,noguelu01,Lucas Nogueira,
+2013,17.0,schrode01,Dennis SchrÃ¶der,
+2013,18.0,larkish01,Shane Larkin,Miami (FL)
+2013,19.0,karasse01,Sergey Karasev,
+2013,20.0,snellto01,Tony Snell,New Mexico
+2013,21.0,dienggo01,Gorgui Dieng,Louisville
+2013,22.0,plumlma01,Mason Plumlee,Duke
+2013,23.0,hillso01,Solomon Hill,Arizona
+2013,24.0,hardati02,Tim Hardaway Jr.,Michigan
+2013,25.0,bullore01,Reggie Bullock,UNC
+2013,26.0,roberan03,Andre Roberson,Colorado
+2013,27.0,goberru01,Rudy Gobert,
+2013,28.0,jeancli01,Livio Jean-Charles,
+2013,29.0,goodwar01,Archie Goodwin,Kentucky
+2013,30.0,nedovne01,Nemanja NedoviÄ,
+2013,31.0,crabbal01,Allen Crabbe,California
+2013,32.0,abrinal01,Ãlex Abrines,
+2013,33.0,felixca01,Carrick Felix,Arizona State
+2013,34.0,canaais01,Isaiah Canaan,Murray State
+2013,35.0,ricegl02,Glen Rice Jr.,Georgia Tech
+2013,36.0,mccalra01,Ray McCallum,Detroit Mercy
+2013,37.0,mitchto02,Tony Mitchell,University of North Texas
+2013,38.0,woltena01,Nate Wolters,South Dakota State
+2013,39.0,witheje01,Jeff Withey,Kansas
+2013,40.0,jerregr01,Grant Jerrett,Arizona
+2013,41.0,frankja01,Jamaal Franklin,San Diego State
+2013,42.0,jackspi01,Pierre Jackson,Baylor
+2013,43.0,ledori01,Ricky Ledo,Providence
+2013,44.0,muscami01,Mike Muscala,Bucknell
+2013,45.0,todorma01,Marko TodoroviÄ,
+2013,46.0,greener01,Erick Green,Virginia Tech
+2013,47.0,netora01,Raul Neto,
+2013,48.0,kellyry01,Ryan Kelly,Duke
+2013,49.0,murpher01,Erik Murphy,Florida
+2013,50.0,ennisja01,James Ennis III,Cal State Long Beach
+2013,51.0,osbyro01,Romero Osby,Oklahoma
+2013,52.0,brownlo01,Lorenzo Brown,NC State
+2013,53.0,iversco01,Colton Iverson,Colorado State
+2013,54.0,kazemar01,Arsalan Kazemi,Oregon
+2013,55.0,lauvejo01,Joffrey Lauvergne,
+2013,56.0,sivape01,Peyton Siva,Louisville
+2013,57.0,oriakal01,Alex Oriakhi,Missouri
+2013,58.0,thomade01,Deshaun Thomas,Ohio State
+2013,59.0,dubljbo01,Bojan DubljeviÄ,
+2013,60.0,timmaja01,JÄnis Timma,
+2014,1.0,wiggian01,Andrew Wiggins,Kansas
+2014,2.0,parkeja01,Jabari Parker,Duke
+2014,3.0,embiijo01,Joel Embiid,Kansas
+2014,4.0,gordoaa01,Aaron Gordon,Arizona
+2014,5.0,exumda01,DantÃ© Exum,
+2014,6.0,smartma01,Marcus Smart,Oklahoma State
+2014,7.0,randlju01,Julius Randle,Kentucky
+2014,8.0,stausni01,Nik Stauskas,Michigan
+2014,9.0,vonleno01,Noah Vonleh,Indiana
+2014,10.0,paytoel01,Elfrid Payton,Louisiana
+2014,11.0,mcderdo01,Doug McDermott,Creighton
+2014,12.0,saricda01,Dario Å ariÄ,
+2014,13.0,lavinza01,Zach LaVine,UCLA
+2014,14.0,warretj01,T.J. Warren,NC State
+2014,15.0,paynead01,Adreian Payne,Michigan State
+2014,16.0,nurkiju01,Jusuf NurkiÄ,
+2014,17.0,youngja01,James Young,Kentucky
+2014,18.0,ennisty01,Tyler Ennis,Syracuse
+2014,19.0,harriga01,Gary Harris,Michigan State
+2014,20.0,cabocbr01,Bruno Caboclo,
+2014,21.0,mcgarmi01,Mitch McGary,Michigan
+2014,22.0,adamsjo01,Jordan Adams,UCLA
+2014,23.0,hoodro01,Rodney Hood,Duke
+2014,24.0,napiesh01,Shabazz Napier,UConn
+2014,25.0,capelca01,Clint Capela,
+2014,26.0,hairspj02,P.J. Hairston,UNC
+2014,27.0,bogdabo01,Bogdan BogdanoviÄ,
+2014,28.0,wilcocj01,C.J. Wilcox,Washington
+2014,29.0,huestjo01,Josh Huestis,Stanford
+2014,30.0,anderky01,Kyle Anderson,UCLA
+2014,31.0,inglida01,Damien Inglis,
+2014,32.0,mcdankj01,K.J. McDaniels,Clemson
+2014,33.0,harrijo01,Joe Harris,Virginia
+2014,34.0,earlycl01,Cleanthony Early,Wichita State
+2014,35.0,stokeja01,Jarnell Stokes,Tennessee
+2014,36.0,obryajo01,Johnny O'Bryant,LSU
+2014,37.0,daniede01,DeAndre Daniels,UConn
+2014,38.0,dinwisp01,Spencer Dinwiddie,Colorado
+2014,39.0,grantje01,Jerami Grant,Syracuse
+2014,40.0,robingl02,Glenn Robinson III,Michigan
+2014,41.0,jokicni01,Nikola JokiÄ,
+2014,42.0,johnsni01,Nick Johnson,Arizona
+2014,43.0,tavarwa01,Edy Tavares,
+2014,44.0,brownma02,Markel Brown,Oklahoma State
+2014,45.0,poweldw01,Dwight Powell,Stanford
+2014,46.0,clarkjo01,Jordan Clarkson,Missouri
+2014,47.0,smithru01,Russ Smith,Louisville
+2014,48.0,pattela01,Lamar Patterson,Pitt
+2014,49.0,bairsca01,Cameron Bairstow,New Mexico
+2014,50.0,brownal01,Alec Brown,Green Bay
+2014,51.0,antetth01,Thanasis Antetokounmpo,
+2014,52.0,micicva01,Vasilije MiciÄ,
+2014,53.0,gential01,Alessandro Gentile,
+2014,54.0,dangune01,Nemanja DangubiÄ,
+2014,55.0,chrisse01,Semaj Christon,Xavier
+2014,56.0,marblde01,Devyn Marble,Iowa
+2014,57.0,labeylo01,Louis Labeyrie,
+2014,58.0,mcraejo01,Jordan McRae,Tennessee
+2014,59.0,thamexa01,Xavier Thames,San Diego State
+2014,60.0,jeffeco01,Cory Jefferson,Baylor
+2015,1.0,townska01,Karl-Anthony Towns,Kentucky
+2015,2.0,russeda01,D'Angelo Russell,Ohio State
+2015,3.0,okafoja01,Jahlil Okafor,Duke
+2015,4.0,porzikr01,Kristaps PorziÅÄ£is,
+2015,5.0,hezonma01,Mario Hezonja,
+2015,6.0,caulewi01,Willie Cauley-Stein,Kentucky
+2015,7.0,mudiaem01,Emmanuel Mudiay,
+2015,8.0,johnsst04,Stanley Johnson,Arizona
+2015,9.0,kaminfr01,Frank Kaminsky,Wisconsin
+2015,10.0,winslju01,Justise Winslow,Duke
+2015,11.0,turnemy01,Myles Turner,Texas
+2015,12.0,lylestr01,Trey Lyles,Kentucky
+2015,13.0,bookede01,Devin Booker,Kentucky
+2015,14.0,payneca01,Cameron Payne,Murray State
+2015,15.0,oubreke01,Kelly Oubre Jr.,Kansas
+2015,16.0,roziete01,Terry Rozier,Louisville
+2015,17.0,vaughra01,Rashad Vaughn,UNLV
+2015,18.0,dekkesa01,Sam Dekker,Wisconsin
+2015,19.0,grantje02,Jerian Grant,Notre Dame
+2015,20.0,wrighde01,Delon Wright,Utah
+2015,21.0,anderju01,Justin Anderson,Virginia
+2015,22.0,portibo01,Bobby Portis,Arkansas
+2015,23.0,holliro01,Rondae Hollis-Jefferson,Arizona
+2015,24.0,jonesty01,Tyus Jones,Duke
+2015,25.0,martija01,Jarell Martin,LSU
+2015,26.0,milutni01,Nikola Milutinov,
+2015,27.0,nancela02,Larry Nance Jr.,Wyoming
+2015,28.0,hunterj01,R.J. Hunter,Georgia State University
+2015,29.0,mcculch01,Chris McCullough,Syracuse
+2015,30.0,looneke01,Kevon Looney,UCLA
+2015,31.0,osmande01,Cedi Osman,
+2015,32.0,harremo01,Montrezl Harrell,Louisville
+2015,33.0,mickejo01,Jordan Mickey,LSU
+2015,34.0,brownan02,Anthony Brown,Stanford
+2015,35.0,hernawi01,Willy HernangÃ³mez,
+2015,36.0,chrisra01,Rakeem Christmas,Syracuse
+2015,37.0,holmeri01,Richaun Holmes,Bowling Green
+2015,38.0,hillida01,Darrun Hilliard,Villanova
+2015,39.0,vauleju01,Juan Pablo Vaulet,
+2015,40.0,richajo01,Josh Richardson,Tennessee
+2015,41.0,connapa01,Pat Connaughton,Notre Dame
+2015,42.0,hanlaol01,Olivier Hanlan,Boston College
+2015,43.0,youngjo01,Joe Young,Oregon
+2015,44.0,harrian01,Andrew Harrison,Kentucky
+2015,45.0,thornma02,Marcus Thornton,William & Mary
+2015,46.0,powelno01,Norman Powell,UCLA
+2015,47.0,gudaiar01,ArtÅ«ras Gudaitis,
+2015,48.0,johnsda04,Dakari Johnson,Kentucky
+2015,49.0,whiteaa01,Aaron White,Iowa
+2015,50.0,eriksma01,Marcus Eriksson,
+2015,51.0,harvety01,Tyler Harvey,Eastern Washington
+2015,52.0,singhsa01,Satnam Singh,
+2015,53.0,pointsi01,Sir'Dominic Pointer,St. John's
+2015,54.0,diezda01,Dani DÃ­ez,
+2015,55.0,lalanca01,Cady Lalanne,UMass
+2015,56.0,dawsobr01,Branden Dawson,Michigan State
+2015,57.0,radicni01,Nikola RadiÄeviÄ,
+2015,58.0,tokotjp01,J.P. Tokoto,UNC
+2015,59.0,agravdi01,Dimitrios Agravanis,
+2015,60.0,mitrolu01,Luka MitroviÄ,
+2016,1.0,simmobe01,Ben Simmons,LSU
+2016,2.0,ingrabr01,Brandon Ingram,Duke
+2016,3.0,brownja02,Jaylen Brown,California
+2016,4.0,bendedr01,Dragan Bender,
+2016,5.0,dunnkr01,Kris Dunn,Providence
+2016,6.0,hieldbu01,Buddy Hield,Oklahoma
+2016,7.0,murraja01,Jamal Murray,Kentucky
+2016,8.0,chrisma01,Marquese Chriss,Washington
+2016,9.0,poeltja01,Jakob Poeltl,Utah
+2016,10.0,makerth01,Thon Maker,
+2016,11.0,sabondo01,Domantas Sabonis,Gonzaga
+2016,12.0,princta02,Taurean Prince,Baylor
+2016,13.0,papagge01,Georgios Papagiannis,
+2016,14.0,valende01,Denzel Valentine,Michigan State
+2016,15.0,hernaju01,Juancho HernangÃ³mez,
+2016,16.0,yabusgu01,Guerschon Yabusele,
+2016,17.0,baldwwa01,Wade Baldwin,Vanderbilt
+2016,18.0,ellenhe01,Henry Ellenson,Marquette
+2016,19.0,beaslma01,Malik Beasley,Florida State
+2016,20.0,leverca01,Caris LeVert,Michigan
+2016,21.0,bembrde01,DeAndre' Bembry,Saint Joseph's
+2016,22.0,richama01,Malachi Richardson,Syracuse
+2016,23.0,zizican01,Ante Å½iÅ¾iÄ,
+2016,24.0,luwawti01,TimothÃ© Luwawu-Cabarrot,
+2016,25.0,johnsbr02,Brice Johnson,UNC
+2016,26.0,korkmfu01,Furkan Korkmaz,
+2016,27.0,siakapa01,Pascal Siakam,New Mexico State
+2016,28.0,labissk01,Skal LabissiÃ¨re,Kentucky
+2016,29.0,murrade01,Dejounte Murray,Washington
+2016,30.0,jonesda03,Damian Jones,Vanderbilt
+2016,31.0,davisde01,Deyonta Davis,Michigan State
+2016,32.0,zubaciv01,Ivica Zubac,
+2016,33.0,diallch01,Cheick Diallo,Kansas
+2016,34.0,ulisty01,Tyler Ulis,Kentucky
+2016,35.0,zagorra01,Rade Zagorac,
+2016,36.0,brogdma01,Malcolm Brogdon,Virginia
+2016,37.0,onuakch01,Chinanu Onuaku,Louisville
+2016,38.0,mccawpa01,Patrick McCaw,UNLV
+2016,39.0,michida01,David Michineau,
+2016,40.0,stonedi01,Diamond Stone,Maryland
+2016,41.0,zimmest01,Stephen Zimmerman,UNLV
+2016,42.0,whiteis01,Isaiah Whitehead,Seton Hall
+2016,43.0,qizh01,Zhou Qi,
+2016,44.0,cordiis01,IsaÃ¯a Cordinier,
+2016,45.0,jacksde01,Demetrius Jackson,Notre Dame
+2016,46.0,hammoaj01,A.J. Hammons,Purdue
+2016,47.0,laymaja01,Jake Layman,Maryland
+2016,48.0,zipsepa01,Paul Zipser,
+2016,49.0,gbinimi01,Michael Gbinije,Syracuse
+2016,50.0,niangge01,Georges Niang,Iowa State
+2016,51.0,bentibe01,Ben Bentil,Providence
+2016,52.0,bolomjo01,Joel Bolomboy,Weber State
+2016,53.0,cornepe01,Petr Cornelie,
+2016,54.0,feldeka01,Kay Felder,Oakland
+2016,55.0,paigema01,Marcus Paige,UNC
+2016,56.0,hamilda02,Daniel Hamilton,UConn
+2016,57.0,sheliwa01,Wang Zhelin,
+2016,58.0,naderab01,Abdel Nader,Iowa State
+2016,59.0,cousiis01,Isaiah Cousins,Oklahoma
+2016,60.0,wallaty01,Tyrone Wallace,California
+2017,1.0,fultzma01,Markelle Fultz,Washington
+2017,2.0,balllo01,Lonzo Ball,UCLA
+2017,3.0,tatumja01,Jayson Tatum,Duke
+2017,4.0,jacksjo02,Josh Jackson,Kansas
+2017,5.0,foxde01,De'Aaron Fox,Kentucky
+2017,6.0,isaacjo01,Jonathan Isaac,Florida State
+2017,7.0,markkla01,Lauri Markkanen,Arizona
+2017,8.0,ntilila01,Frank Ntilikina,
+2017,9.0,smithde03,Dennis Smith Jr.,NC State
+2017,10.0,colliza01,Zach Collins,Gonzaga
+2017,11.0,monkma01,Malik Monk,Kentucky
+2017,12.0,kennalu01,Luke Kennard,Duke
+2017,13.0,mitchdo01,Donovan Mitchell,Louisville
+2017,14.0,adebaba01,Bam Adebayo,Kentucky
+2017,15.0,jacksju01,Justin Jackson,UNC
+2017,16.0,pattoju01,Justin Patton,Creighton
+2017,17.0,wilsodj01,D.J. Wilson,Michigan
+2017,18.0,leaftj01,T.J. Leaf,UCLA
+2017,19.0,collijo01,John Collins,Wake Forest
+2017,20.0,gilesha01,Harry Giles,Duke
+2017,21.0,fergute01,Terrance Ferguson,
+2017,22.0,allenja01,Jarrett Allen,Texas
+2017,23.0,anunoog01,OG Anunoby,Indiana
+2017,24.0,lydonty01,Tyler Lydon,Syracuse
+2017,25.0,pasecan01,AnÅ¾ejs PaseÄÅiks,
+2017,26.0,swanica01,Caleb Swanigan,Purdue
+2017,27.0,kuzmaky01,Kyle Kuzma,Utah
+2017,28.0,bradlto01,Tony Bradley,UNC
+2017,29.0,whitede01,Derrick White,Colorado
+2017,30.0,hartjo01,Josh Hart,Villanova
+2017,31.0,jacksfr01,Frank Jackson,Duke
+2017,32.0,reedda01,Davon Reed,Miami (FL)
+2017,33.0,iwundwe01,Wes Iwundu,Kansas State
+2017,34.0,masonfr01,Frank Mason III,Kansas
+2017,35.0,rabbiv01,Ivan Rabb,California
+2017,36.0,boldejo01,Jonah Bolden,
+2017,37.0,ojelese01,Semi Ojeleye,SMU
+2017,38.0,belljo01,Jordan Bell,Oregon
+2017,39.0,evansja01,Jawun Evans,Oklahoma State
+2017,40.0,bacondw01,Dwayne Bacon,Florida State
+2017,41.0,dorsety01,Tyler Dorsey,Oregon
+2017,42.0,bryanth01,Thomas Bryant,Indiana
+2017,43.0,harteis01,Isaiah Hartenstein,
+2017,44.0,dotsoda01,Damyean Dotson,Oregon
+2017,45.0,brookdi01,Dillon Brooks,Oregon
+2017,46.0,brownst02,Sterling Brown,SMU
+2017,47.0,anigbik01,Ike Anigbogu,UCLA
+2017,48.0,thornsi01,Sindarius Thornwell,South Carolina
+2017,49.0,cancavl01,Vlatko ÄanÄar,
+2017,50.0,lessoma01,Mathias Lessort,
+2017,51.0,morrimo01,Monte Morris,Iowa State
+2017,52.0,sumneed01,Edmond Sumner,Xavier
+2017,53.0,allenka01,Kadeem Allen,Arizona
+2017,54.0,peteral01,Alec Peters,Valparaiso
+2017,55.0,willini01,Nigel Williams-Goss,Gonzaga
+2017,56.0,birdja01,Jabari Bird,California
+2017,57.0,vezenal01,Sasha Vezenkov,
+2017,58.0,jaramog01,Ognjen Jaramaz,
+2017,59.0,blossja01,Jaron Blossomgame,Clemson
+2017,60.0,kabaal01,Alpha Kaba,
+2018,1.0,aytonde01,Deandre Ayton,Arizona
+2018,2.0,baglema01,Marvin Bagley III,Duke
+2018,3.0,doncilu01,Luka DonÄiÄ,
+2018,4.0,jacksja02,Jaren Jackson Jr.,Michigan State
+2018,5.0,youngtr01,Trae Young,Oklahoma
+2018,6.0,bambamo01,Mo Bamba,Texas
+2018,7.0,cartewe01,Wendell Carter Jr.,Duke
+2018,8.0,sextoco01,Collin Sexton,Alabama
+2018,9.0,knoxke01,Kevin Knox,Kentucky
+2018,10.0,bridgmi01,Mikal Bridges,Villanova
+2018,11.0,gilgesh01,Shai Gilgeous-Alexander,Kentucky
+2018,12.0,bridgmi02,Miles Bridges,Michigan State
+2018,13.0,robinje01,Jerome Robinson,Boston College
+2018,14.0,portemi01,Michael Porter Jr.,Missouri
+2018,15.0,browntr01,Troy Brown Jr.,Oregon
+2018,16.0,smithzh01,Zhaire Smith,Texas Tech
+2018,17.0,divindo01,Donte DiVincenzo,Villanova
+2018,18.0,walkelo01,Lonnie Walker IV,Miami (FL)
+2018,19.0,huertke01,Kevin Huerter,Maryland
+2018,20.0,okogijo01,Josh Okogie,Georgia Tech
+2018,21.0,allengr01,Grayson Allen,Duke
+2018,22.0,hutchch01,Chandler Hutchison,Boise State
+2018,23.0,holidaa01,Aaron Holiday,UCLA
+2018,24.0,simonan01,Anfernee Simons,
+2018,25.0,wagnemo01,Moritz Wagner,Michigan
+2018,26.0,shamela01,Landry Shamet,Wichita State
+2018,27.0,williro04,Robert Williams,Texas A&M
+2018,28.0,evansja02,Jacob Evans,Cincinnati
+2018,29.0,musadz01,DÅ¾anan Musa,
+2018,30.0,spellom01,Omari Spellman,Villanova
+2018,31.0,okoboel01,Elie Okobo,
+2018,32.0,carteje01,Jevon Carter,West Virginia
+2018,33.0,brunsja01,Jalen Brunson,Villanova
+2018,34.0,grahade01,Devonte' Graham,Kansas
+2018,35.0,frazime01,Melvin Frazier,Tulane
+2018,36.0,robinmi01,Mitchell Robinson,
+2018,37.0,trentga02,Gary Trent Jr.,Duke
+2018,38.0,thomakh01,Khyri Thomas,Creighton
+2018,39.0,bongais01,Isaac Bonga,
+2018,40.0,kurucro01,Rodions Kurucs,
+2018,41.0,vandeja01,Jarred Vanderbilt,Kentucky
+2018,42.0,brownbr01,Bruce Brown,Miami (FL)
+2018,43.0,jacksju02,Justin Jackson,Maryland
+2018,44.0,sanonis01,Issuf Sanon,
+2018,45.0,diallha01,Hamidou Diallo,Kentucky
+2018,46.0,meltode01,De'Anthony Melton,USC
+2018,47.0,mykhasv01,Svi Mykhailiuk,Kansas
+2018,48.0,bateske01,Keita Bates-Diop,Ohio State
+2018,49.0,metuch01,Chimezie Metu,USC
+2018,50.0,johnsal02,Alize Johnson,Missouri State
+2018,51.0,carrto01,Tony Carr,Penn State
+2018,52.0,edwarvi01,Vince Edwards,Purdue
+2018,53.0,hallde01,Devon Hall,Virginia
+2018,54.0,miltosh01,Shake Milton,SMU
+2018,55.0,kulboar01,Arnoldas Kulboka,
+2018,56.0,spaldra01,Ray Spalding,Louisville
+2018,57.0,herveke01,Kevin Hervey,UT Arlington
+2018,58.0,welshth01,Thomas Welsh,UCLA
+2018,59.0,kingge03,George King,Colorado
+2018,60.0,antetko01,Kostas Antetokounmpo,Dayton
+2019,1.0,willizi01,Zion Williamson,Duke
+2019,2.0,moranja01,Ja Morant,Murray State
+2019,3.0,barrerj01,RJ Barrett,Duke
+2019,4.0,huntede01,De'Andre Hunter,Virginia
+2019,5.0,garlada01,Darius Garland,Vanderbilt
+2019,6.0,culveja01,Jarrett Culver,Texas Tech
+2019,7.0,whiteco01,Coby White,UNC
+2019,8.0,hayesja02,Jaxson Hayes,Texas
+2019,9.0,hachiru01,Rui Hachimura,Gonzaga
+2019,10.0,reddica01,Cam Reddish,Duke
+2019,11.0,johnsca02,Cameron Johnson,UNC
+2019,12.0,washipj01,P.J. Washington,Kentucky
+2019,13.0,herroty01,Tyler Herro,Kentucky
+2019,14.0,langfro01,Romeo Langford,Indiana
+2019,15.0,doumbse01,Sekou Doumbouya,
+2019,16.0,okekech01,Chuma Okeke,Auburn
+2019,17.0,alexani01,Nickeil Alexander-Walker,Virginia Tech
+2019,18.0,bitadgo01,Goga Bitadze,
+2019,19.0,samanlu01,Luka Å amaniÄ,
+2019,20.0,thybuma01,Matisse Thybulle,Washington
+2019,21.0,clarkbr01,Brandon Clarke,Gonzaga
+2019,22.0,willigr01,Grant Williams,Tennessee
+2019,23.0,bazleda01,Darius Bazley,
+2019,24.0,jeromty01,Ty Jerome,Virginia
+2019,25.0,littlna01,Nassir Little,UNC
+2019,26.0,windldy01,Dylan Windler,Belmont
+2019,27.0,kabenmf01,Mfiondu Kabengele,Florida State
+2019,28.0,poolejo01,Jordan Poole,Michigan
+2019,29.0,johnske04,Keldon Johnson,Kentucky
+2019,30.0,porteke02,Kevin Porter Jr.,USC
+2019,31.0,claxtni01,Nic Claxton,Georgia
+2019,32.0,okpalkz01,KZ Okpala,Stanford
+2019,33.0,edwarca01,Carsen Edwards,Purdue
+2019,34.0,fernabr01,Bruno Fernando,Maryland
+2019,35.0,louzama01,Didi Louzada,
+2019,36.0,martico01,Cody Martin,Nevada
+2019,37.0,sirvyde01,Deividas Sirvydis,
+2019,38.0,gaffoda01,Daniel Gafford,Arkansas
+2019,39.0,smailal01,Alen SmailagiÄ,
+2019,40.0,jamesju01,Justin James,Wyoming
+2019,41.0,pascher01,Eric Paschall,Villanova
+2019,42.0,schofad01,Admiral Schofield,Tennessee
+2019,43.0,nowelja01,Jaylen Nowell,Washington
+2019,44.0,bolbo01,Bol Bol,Oregon
+2019,45.0,robyis01,Isaiah Roby,Nebraska
+2019,46.0,hortota01,Talen Horton-Tucker,Iowa State
+2019,47.0,brazdig01,Ignas Brazdeikis,Michigan
+2019,48.0,mannte01,Terance Mann,Florida State
+2019,49.0,weathqu01,Quinndary Weatherspoon,Mississippi State
+2019,50.0,brantja01,Jarrell Brantley,College of Charleston
+2019,51.0,watertr01,Tremont Waters,LSU
+2019,52.0,mcdanja01,Jalen McDaniels,San Diego State
+2019,53.0,wrighju02,Justin Wright-Foreman,Hofstra
+2019,54.0,shayoma01,Marial Shayok,Iowa State
+2019,55.0,guyky01,Kyle Guy,Virginia
+2019,56.0,handsja01,Jaylen Hands,UCLA
+2019,57.0,bonejo01,Jordan Bone,Tennessee
+2019,58.0,onimi01,Miye Oni,Yale
+2019,59.0,hernade01,Dewan Hernandez,Miami (FL)
+2019,60.0,marinva01,Vanja MarinkoviÄ,
+2020,1.0,edwaran01,Anthony Edwards,Georgia
+2020,2.0,wisemja01,James Wiseman,Memphis
+2020,3.0,ballla01,LaMelo Ball,
+2020,4.0,willipa01,Patrick Williams,Florida State
+2020,5.0,okorois01,Isaac Okoro,Auburn
+2020,6.0,okongon01,Onyeka Okongwu,USC
+2020,7.0,hayeski01,Killian Hayes,
+2020,8.0,toppiob01,Obi Toppin,Dayton
+2020,9.0,avdijde01,Deni Avdija,
+2020,10.0,smithja04,Jalen Smith,Maryland
+2020,11.0,vassede01,Devin Vassell,Florida State
+2020,12.0,halibty01,Tyrese Haliburton,Iowa State
+2020,13.0,lewiski01,Kira Lewis Jr.,Alabama
+2020,14.0,nesmiaa01,Aaron Nesmith,Vanderbilt
+2020,15.0,anthoco01,Cole Anthony,UNC
+2020,16.0,stewais01,Isaiah Stewart,Washington
+2020,17.0,pokusal01,Aleksej Pokusevski,
+2020,18.0,greenjo02,Josh Green,Arizona
+2020,19.0,beysa01,Saddiq Bey,Villanova
+2020,20.0,achiupr01,Precious Achiuwa,Memphis
+2020,21.0,maxeyty01,Tyrese Maxey,Kentucky
+2020,22.0,nnajize01,Zeke Nnaji,Arizona
+2020,23.0,bolmale01,Leandro Bolmaro,
+2020,24.0,hamptrj01,R.J. Hampton,
+2020,25.0,quickim01,Immanuel Quickley,Kentucky
+2020,26.0,pritcpa01,Payton Pritchard,Oregon
+2020,27.0,azubuud01,Udoka Azubuike,Kansas
+2020,28.0,mcdanja02,Jaden McDaniels,Washington
+2020,29.0,flynnma01,Malachi Flynn,San Diego State
+2020,30.0,banede01,Desmond Bane,TCU
+2020,31.0,terryty01,Tyrell Terry,Stanford
+2020,32.0,careyve01,Vernon Carey Jr.,Duke
+2020,33.0,oturuda01,Daniel Oturu,Minnesota
+2020,34.0,maledth01,ThÃ©o Maledon,
+2020,35.0,tillmxa01,Xavier Tillman Sr.,Michigan State
+2020,36.0,beyty01,Tyler Bey,Colorado
+2020,37.0,krejcvi01,VÃ­t KrejÄÃ­,
+2020,38.0,leesa01,Saben Lee,Vanderbilt
+2020,39.0,hugheel01,Elijah Hughes,Syracuse
+2020,40.0,woodaro01,Robert Woodard II,Mississippi State
+2020,41.0,jonestr01,Tre Jones,Duke
+2020,42.0,richani01,Nick Richards,Kentucky
+2020,43.0,ramseja01,Jahmi'us Ramsey,Texas Tech
+2020,44.0,simonma01,Marko Simonovic,
+2020,45.0,nworajo01,Jordan Nwora,Louisville
+2020,46.0,ellebcj01,CJ Elleby,Washington State
+2020,47.0,madarya01,Yam Madar,
+2020,48.0,mannini01,Nico Mannion,Arizona
+2020,49.0,joeis01,Isaiah Joe,Arkansas
+2020,50.0,mayssk01,Skylar Mays,LSU
+2020,51.0,jessuju01,Justinian Jessup,Boise State
+2020,52.0,martike04,KJ Martin,
+2020,53.0,winstca01,Cassius Winston,Michigan State
+2020,54.0,stanlca01,Cassius Stanley,Duke
+2020,55.0,scrubja01,Jay Scrubb,John A. Logan College
+2020,56.0,rillegr01,Grant Riller,College of Charleston
+2020,57.0,perryre01,Reggie Perry,Mississippi State
+2020,58.0,reedpa01,Paul Reed,DePaul
+2020,59.0,harrija01,Jalen Harris,Nevada
+2020,60.0,merrisa01,Sam Merrill,Utah State University
+2021,1.0,cunnica01,Cade Cunningham,Oklahoma State
+2021,2.0,greenja05,Jalen Green,
+2021,3.0,mobleev01,Evan Mobley,USC
+2021,4.0,barnesc01,Scottie Barnes,Florida State
+2021,5.0,suggsja01,Jalen Suggs,Gonzaga
+2021,6.0,giddejo01,Josh Giddey,
+2021,7.0,kuminjo01,Jonathan Kuminga,
+2021,8.0,wagnefr01,Franz Wagner,Michigan
+2021,9.0,mitchda01,Davion Mitchell,Baylor
+2021,10.0,willizi02,Ziaire Williams,Stanford
+2021,11.0,bouknja01,James Bouknight,UConn
+2021,12.0,primojo01,Joshua Primo,Alabama
+2021,13.0,duartch01,Chris Duarte,Oregon
+2021,14.0,moodymo01,Moses Moody,Arkansas
+2021,15.0,kispeco01,Corey Kispert,Gonzaga
+2021,16.0,sengual01,Alperen ÅengÃ¼n,
+2021,17.0,murphtr02,Trey Murphy III,Virginia
+2021,18.0,manntr01,Tre Mann,Florida
+2021,19.0,joneska01,Kai Jones,Texas
+2021,20.0,johnsja05,Jalen Johnson,Duke
+2021,21.0,johnske07,Keon Johnson,Tennessee
+2021,22.0,jacksis01,Isaiah Jackson,Kentucky
+2021,23.0,garubus01,Usman Garuba,
+2021,24.0,chrisjo01,Josh Christopher,Arizona State
+2021,25.0,grimequ01,Quentin Grimes,Houston
+2021,26.0,hylanbo01,Bones Hyland,VCU
+2021,27.0,thomaca02,Cam Thomas,LSU
+2021,28.0,sprinja01,Jaden Springer,Tennessee
+2021,29.0,sharpda01,Day'Ron Sharpe,UNC
+2021,30.0,aldamsa01,Santi Aldama,Loyola (MD)
+2021,31.0,toddis01,Isaiah Todd,
+2021,32.0,robinje02,Jeremiah Robinson-Earl,Villanova
+2021,33.0,prestja01,Jason Preston,Ohio University
+2021,34.0,jokubro01,Rokas Jokubaitis,
+2021,35.0,joneshe01,Herbert Jones,Alabama
+2021,36.0,mcbrimi01,Miles McBride,West Virginia
+2021,37.0,thorjt01,JT Thor,Auburn
+2021,38.0,dosunay01,Ayo Dosunmu,Illinois
+2021,39.0,quetane01,Neemias Queta,Utah State University
+2021,40.0,butleja02,Jared Butler,Baylor
+2021,41.0,wieskjo01,Joe Wieskamp,Iowa
+2021,42.0,liveris01,Isaiah Livers,Michigan
+2021,43.0,browngr01,Greg Brown III,Texas
+2021,44.0,edwarke02,Kessler Edwards,Pepperdine
+2021,45.0,begarju01,Juhann Begarin,
+2021,46.0,bantoda01,Dalano Banton,Nebraska
+2021,47.0,johnsda08,David Johnson,Louisville
+2021,48.0,coopesh01,Sharife Cooper,Auburn
+2021,49.0,zegarma01,Marcus Zegarowski,Creighton
+2021,50.0,petrufi01,Filip PetruÅ¡ev,Gonzaga
+2021,51.0,bostobr01,Brandon Boston Jr.,Kentucky
+2021,52.0,garzalu01,Luka Garza,Iowa
+2021,53.0,bassech01,Charles Bassey,Western Kentucky
+2021,54.0,mamuksa01,Sandro Mamukelashvili,Seton Hall
+2021,55.0,wiggiaa01,Aaron Wiggins,Maryland
+2021,56.0,lewissc01,Scottie Lewis,Florida
+2021,57.0,kopriba01,BalÅ¡a Koprivica,Florida State
+2021,58.0,simsje01,Jericho Sims,Texas
+2021,59.0,grayra01,RaiQuan Gray,Florida State
+2021,60.0,kalaige01,Georgios Kalaitzakis,
+2022,1.0,banchpa01,Paolo Banchero,Duke
+2022,2.0,holmgch01,Chet Holmgren,Gonzaga
+2022,3.0,smithja05,Jabari Smith Jr.,Auburn
+2022,4.0,murrake02,Keegan Murray,Iowa
+2022,5.0,iveyja01,Jaden Ivey,Purdue
+2022,6.0,mathube01,Bennedict Mathurin,Arizona
+2022,7.0,sharpsh01,Shaedon Sharpe,Kentucky
+2022,8.0,daniedy01,Dyson Daniels,
+2022,9.0,sochaje01,Jeremy Sochan,Baylor
+2022,10.0,davisjo06,Johnny Davis,Wisconsin
+2022,11.0,diengou01,Ousmane Dieng,
+2022,12.0,willija06,Jalen Williams,Santa Clara
+2022,13.0,durenja01,Jalen Duren,Memphis
+2022,14.0,agbajoc01,Ochai Agbaji,Kansas
+2022,15.0,willima07,Mark Williams,Duke
+2022,16.0,griffaj01,AJ Griffin,Duke
+2022,17.0,easonta01,Tari Eason,LSU
+2022,18.0,terryda01,Dalen Terry,Arizona
+2022,19.0,laravja01,Jake LaRavia,Wake Forest
+2022,20.0,branhma01,Malaki Branham,Ohio State
+2022,21.0,braunch01,Christian Braun,Kansas
+2022,22.0,kesslwa01,Walker Kessler,Auburn
+2022,23.0,roddyda01,David Roddy,Colorado State
+2022,24.0,beaucma01,MarJon Beauchamp,
+2022,25.0,weslebl01,Blake Wesley,Notre Dame
+2022,26.0,moorewe01,Wendell Moore Jr.,Duke
+2022,27.0,jovicni01,Nikola JoviÄ,
+2022,28.0,baldwpa01,Patrick Baldwin Jr.,UW-Milwaukee
+2022,29.0,washity02,TyTy Washington Jr.,Kentucky
+2022,30.0,watsope01,Peyton Watson,UCLA
+2022,31.0,nembhan01,Andrew Nembhard,Gonzaga
+2022,32.0,houstca01,Caleb Houstan,Michigan
+2022,33.0,kolokch01,Christian Koloko,Arizona
+2022,34.0,willija07,Jaylin Williams,Arkansas
+2022,35.0,chrisma02,Max Christie,Michigan State
+2022,36.0,prociga01,Gabriele Procida,
+2022,37.0,hardyja02,Jaden Hardy,
+2022,38.0,chandke01,Kennedy Chandler,Tennessee
+2022,39.0,diopkh01,Khalifa Diop,
+2022,40.0,mcgowbr01,Bryce McGowens,Nebraska
+2022,41.0,liddeej01,E.J. Liddell,Ohio State
+2022,42.0,keelstr01,Trevor Keels,Duke
+2022,43.0,diabamo01,Moussa DiabatÃ©,Michigan
+2022,44.0,rolliry01,Ryan Rollins,Toledo
+2022,45.0,minotjo01,Josh Minott,Memphis
+2022,46.0,kamagis01,Ismael Kamagate,
+2022,47.0,willivi01,Vince Williams Jr.,VCU
+2022,48.0,brownke03,Kendall Brown,Baylor
+2022,49.0,mobleis01,Isaiah Mobley,USC
+2022,50.0,spagnma01,Matteo Spagnolo,
+2022,51.0,martity01,Tyrese Martin,UConn
+2022,52.0,matkoka01,Karlo MatkoviÄ,
+2022,53.0,davisjd01,JD Davison,Alabama
+2022,54.0,nzosaya01,Yannick Nzosa,
+2022,55.0,santogu01,Gui Santos,
+2022,56.0,travelu01,Luke Travers,
+2022,57.0,walkeja01,Jabari Walker,Colorado
+2022,58.0,bessohu01,Hugo Besson,

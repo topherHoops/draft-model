@@ -1,0 +1,26 @@
+Player-seasons: train 19,396 (416 drafted), test 8,731 (184 drafted)
+Random guessing would score average precision 0.021
+
+logistic  AUC 0.978   avg precision 0.531   top-60 share 59%
+gbm       AUC 0.976   avg precision 0.504   top-60 share 58%
+
+Keeping logistic for the board.
+
+Freshmen by recruiting tier (test seasons):
+         freshmen  actually_drafted  model_says
+tier                                           
+unrated       703              0.00        0.00
+<90           402              0.01        0.01
+90-95          53              0.23        0.08
+95-98          40              0.42        0.18
+98+            29              0.86        0.50
+
+Strongest signals (standardized coefficients):
+  ortg       +1.29
+  usg        +1.25
+  to_per     +1.20
+  obpm       +1.14
+  min_per    +0.84
+  ts_per     -1.03
+  orb_per    -0.93
+  ast_per    -0.68

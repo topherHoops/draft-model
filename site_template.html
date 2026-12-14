@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<meta name="description" content="A college-to-NBA draft model, live 2027 big board and mock draft.">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A1322;
+    --panel: #111D33;
+    --panel-2: #16243F;
+    --line: #233455;
+    --text: #E9EEF7;
+    --muted: #97A5BE;
+    --blue: #5B8CFF;
+    --violet: #A07BFF;
+    --amber: #FFC857;
+    --grad: linear-gradient(90deg, #4F7CFF 0%, #A07BFF 100%);
+    --display: "Archivo", "Arial Narrow", sans-serif;
+    --serif: "Source Serif 4", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--text); font-family: var(--display); font-size: 16px; line-height: 1.5;
+    background:
+      radial-gradient(1100px 520px at 0% -8%, rgba(79, 124, 255, 0.28), transparent 62%),
+      radial-gradient(900px 480px at 100% -4%, rgba(160, 123, 255, 0.22), transparent 58%),
+      var(--bg);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  a { color: #8FB0FF; text-underline-offset: 3px; }
+  a:hover { color: #B9CCFF; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 20px 0; font-size: 15px; }
+  .top .who { font-weight: 650; }
+  .top nav a { margin-left: 20px; }
+
+  .hero { padding: 40px 0 28px; }
+  .hero h1 {
+    font-stretch: 66%; font-weight: 800; font-size: clamp(42px, 7vw, 92px);
+    line-height: 0.92; letter-spacing: -0.01em; margin: 0 0 20px; max-width: 14ch;
+  }
+  .hero .answer { font-family: var(--serif); font-size: clamp(18px, 2vw, 21px); line-height: 1.55; max-width: 40em; margin: 0; color: #D5DDEA; }
+  .hero .asof { color: var(--muted); font-size: 15px; margin: 12px 0 0; }
+
+  /* Tabs */
+  .tabs {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+    padding: 10px 0; margin-bottom: 28px;
+    background: rgba(10, 19, 34, 0.86); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button {
+    font: inherit; font-size: 16px; font-weight: 600; color: var(--muted); white-space: nowrap;
+    background: none; border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer;
+  }
+  .tabs button:hover { color: var(--text); background: var(--panel); }
+  .tabs button[aria-selected="true"] { color: #fff; background: var(--grad); }
+  [role="tabpanel"][hidden] { display: none; }
+
+  h2 { font-stretch: 72%; font-weight: 800; font-size: clamp(30px, 4vw, 46px); line-height: 1; margin: 0 0 10px; }
+  .lede { font-family: var(--serif); font-size: 18px; max-width: 42em; margin: 0 0 24px; line-height: 1.6; color: #D5DDEA; }
+  .note { color: var(--muted); font-size: 15px; max-width: 70ch; }
+  .empty { color: var(--muted); padding: 28px 0; font-size: 16px; }
+
+  /* Top 10: the loud element */
+  .board { list-style: none; margin: 0 0 40px; padding: 0; }
+  .board li {
+    display: grid; grid-template-columns: 4.6rem 1fr minmax(140px, 26%); align-items: center; gap: 18px;
+    padding: 8px 0; border-bottom: 1px solid var(--line);
+  }
+  .board .rk {
+    font-stretch: 62%; font-weight: 800; font-size: 60px; line-height: 1; text-align: right;
+    font-variant-numeric: tabular-nums;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .board .nm { font-stretch: 76%; font-weight: 750; font-size: clamp(24px, 3.2vw, 36px); line-height: 1.05; }
+  .board .meta { color: var(--muted); font-size: 15px; display: flex; align-items: center; gap: 8px; margin-top: 3px; }
+  .board .score { font-size: 14px; color: var(--muted); }
+  .bar { height: 8px; background: var(--panel-2); border-radius: 99px; margin-top: 6px; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--grad); border-radius: 99px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .board li { opacity: 0; transform: translateX(-10px); animation: in 420ms ease-out forwards; }
+    @keyframes in { to { opacity: 1; transform: none; } }
+  }
+
+  .logo { width: 22px; height: 22px; border-radius: 50%; background: #EEF2F8; padding: 2px; object-fit: contain; flex: none; }
+  .logo.lg { width: 34px; height: 34px; }
+  .teamcell { display: inline-flex; align-items: center; gap: 8px; }
+
+  /* Legend */
+  .legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 24px; }
+  .legend div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .legend dt { font-weight: 750; font-size: 17px; margin-bottom: 4px; }
+  .legend dd { margin: 0; font-size: 14.5px; color: #C4CEDF; line-height: 1.5; }
+
+  /* Table */
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; align-items: flex-end; }
+  .controls label { display: flex; flex-direction: column; font-size: 14px; color: var(--muted); gap: 4px; }
+  .controls input, .controls select {
+    font: inherit; font-size: 16px; color: var(--text); background: var(--panel);
+    padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+  }
+  .controls input { width: 260px; }
+  .tablewrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 10px 10px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { font-size: 13.5px; font-weight: 600; color: var(--muted); vertical-align: bottom; background: var(--panel-2); position: sticky; top: 0; }
+  th button { all: unset; cursor: pointer; }
+  th[aria-sort="ascending"] button::after { content: " \25B2"; font-size: 9px; }
+  th[aria-sort="descending"] button::after { content: " \25BC"; font-size: 9px; }
+  td.l, th.l { text-align: left; }
+  td.rk { font-weight: 750; color: #8FB0FF; }
+  td.player button {
+    all: unset; cursor: pointer; font-weight: 650; font-stretch: 86%; font-size: 17px;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  td.player button::before { content: "\25B8"; color: var(--muted); font-size: 11px; transition: transform 150ms; }
+  td.player button[aria-expanded="true"]::before { transform: rotate(90deg); }
+  td.player button:focus-visible { outline: 3px solid var(--amber); }
+  td.score { font-weight: 750; }
+  tbody tr.row:hover { background: rgba(91, 140, 255, 0.07); }
+  tr.details td { background: var(--panel-2); text-align: left; white-space: normal; }
+  .statgrid { display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 4px 4px 6px 22px; }
+  .statgrid div { min-width: 64px; }
+  .statgrid b { display: block; font-size: 18px; }
+  .statgrid span { font-size: 13px; color: var(--muted); }
+  .more { margin-top: 14px; }
+  .btn {
+    font: inherit; font-weight: 600; color: #fff; background: var(--grad);
+    border: 0; padding: 9px 16px; border-radius: 999px; cursor: pointer;
+  }
+  tr.round td { background: var(--panel-2); text-align: left; font-weight: 750; color: var(--muted); }
+
+  /* Games */
+  .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+  .game-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .game-card header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .game-card .gr { font-stretch: 62%; font-weight: 800; font-size: 36px; line-height: 1; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; min-width: 2ch; }
+  .game-card .gn { font-weight: 750; font-size: 19px; font-stretch: 85%; line-height: 1.15; }
+  .game-card .gt { color: var(--muted); font-size: 14px; }
+  .game-card ul { list-style: none; margin: 0; padding: 0; }
+  .game-card li { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .game-card .opp { display: flex; align-items: center; gap: 8px; }
+  .game-card .when { color: var(--muted); font-size: 13.5px; text-align: right; }
+  .game-card .last { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .win { color: #7EE2A8; font-weight: 700; }
+  .loss { color: #FF9C8F; font-weight: 700; }
+
+  /* Results */
+  .bars { max-width: 780px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 20px; margin-bottom: 16px; }
+  .barrow { display: grid; grid-template-columns: 220px 1fr 56px; gap: 14px; align-items: center; padding: 10px 0; }
+  .barrow small { display: block; color: var(--muted); font-size: 13px; }
+  .barrow .track { height: 18px; background: var(--panel-2); border-radius: 99px; overflow: hidden; }
+  .barrow .fill { height: 100%; background: #56647F; border-radius: 99px; }
+  .barrow.slot .fill { background: #DCE3EF; }
+  .barrow.best .fill { background: var(--grad); }
+  .barrow .val { font-weight: 750; text-align: right; }
+  td.won { background: var(--amber); color: #1B1405; font-weight: 750; }
+  .rec { color: var(--muted); font-size: 14px; }
+  .abbr { display: none; }
+  .subhead { font-stretch: 80%; font-weight: 750; font-size: 26px; margin: 48px 0 8px; }
+
+  /* Write-up */
+  .story { max-width: 42em; }
+  .story h3 { font-stretch: 85%; font-weight: 750; font-size: 24px; margin: 36px 0 8px; line-height: 1.2; }
+  .story p, .story li { font-family: var(--serif); font-size: 18px; line-height: 1.65; color: #D5DDEA; }
+  .story strong { color: var(--text); }
+  .formula {
+    font-stretch: 80%; font-weight: 750; font-size: clamp(21px, 2.8vw, 28px);
+    border-left: 5px solid var(--violet); padding: 6px 0 6px 18px; margin: 24px 0;
+  }
+
+  /* Player links */
+  a.plink { color: inherit; text-decoration: none; }
+  a.plink:hover { text-decoration: underline; text-decoration-color: var(--violet); }
+
+  /* Mini game log in expanded rows */
+  .mini { margin: 6px 0 4px 22px; }
+  .mini h4 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 8px 0 6px; }
+  .mini table { width: auto; min-width: 560px; }
+  .mini th, .mini td { padding: 6px 10px; font-size: 14px; background: none; position: static; }
+  .profile-link { display: inline-block; margin: 10px 0 4px 22px; font-weight: 650; }
+
+  /* Player profile */
+  #profile[hidden] { display: none; }
+  .back { display: inline-block; margin: 8px 0 18px; font-weight: 600; }
+  .pf-banner {
+    position: relative; overflow: hidden; border-radius: 16px; border: 1px solid var(--line);
+    background:
+      radial-gradient(600px 260px at 0% 0%, color-mix(in srgb, var(--team) 55%, transparent), transparent 70%),
+      var(--panel);
+    padding: 28px 28px 24px; border-left: 8px solid var(--team);
+  }
+  .pf-head { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+  .avatar {
+    width: 112px; height: 112px; border-radius: 50%; flex: none;
+    display: grid; place-items: center; background: var(--team); color: var(--team-ink);
+    font-stretch: 70%; font-weight: 800; font-size: 46px; letter-spacing: 0.02em;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.08);
+  }
+  .pf-name { font-stretch: 68%; font-weight: 800; font-size: clamp(40px, 6vw, 68px); line-height: 0.95; margin: 0 0 6px; }
+  .pf-sub { font-size: 17px; color: #C4CEDF; }
+  .pf-team { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 650; }
+  .pf-bio { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 22px 0 0; }
+  .pf-bio div { min-width: 90px; }
+  .pf-bio dt { font-size: 13px; color: var(--muted); }
+  .pf-bio dd { margin: 0; font-weight: 650; font-size: 17px; }
+  .pf-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 1px;
+    background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin: 18px 0;
+  }
+  .pf-strip div { background: var(--panel); padding: 14px 12px; text-align: center; }
+  .pf-strip b { display: block; font-stretch: 80%; font-weight: 800; font-size: 30px; line-height: 1.1; }
+  .pf-strip span { font-size: 13px; color: var(--muted); }
+  .pf-cards { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; margin-bottom: 28px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .card h3 { font-stretch: 85%; font-weight: 750; font-size: 20px; margin: 0 0 12px; }
+  .kv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 18px; margin: 0; }
+  .kv dt { font-size: 13px; color: var(--muted); }
+  .kv dd { margin: 0; font-weight: 750; font-size: 22px; font-stretch: 85%; }
+  .card p { margin: 0; color: #C4CEDF; font-size: 15.5px; }
+  .card .pick { font-stretch: 75%; font-weight: 800; font-size: 34px; line-height: 1.1; margin: 4px 0 6px; }
+  .res-w { color: #7EE2A8; font-weight: 750; }
+  .res-l { color: #FF9C8F; font-weight: 750; }
+
+  /* How it works page */
+  .m-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; align-items: start; }
+  .m-toc { position: sticky; top: 76px; font-size: 15px; }
+  .m-toc-title { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+  .m-toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+  .m-toc button {
+    all: unset; cursor: pointer; display: block; padding: 5px 0 5px 14px; margin-left: -2px;
+    border-left: 2px solid transparent; color: var(--muted); line-height: 1.35;
+  }
+  .m-toc button:hover { color: var(--text); }
+  .m-toc button[aria-current="true"] { color: var(--text); border-left-color: var(--violet); font-weight: 650; }
+  .m-toc button:focus-visible { outline: 3px solid var(--amber); }
+  .m-body { max-width: 46em; }
+  .m-sec { padding: 8px 0 28px; scroll-margin-top: 80px; }
+  .m-sec h3 { font-stretch: 78%; font-weight: 800; font-size: 32px; line-height: 1.05; margin: 28px 0 12px; }
+  .m-sec h4 { font-stretch: 88%; font-weight: 750; font-size: 18px; margin: 0 0 4px; }
+  .m-sec p, .m-sec li { font-family: var(--serif); font-size: 18px; line-height: 1.65; color: #D5DDEA; }
+  .m-sec strong { color: var(--text); }
+  .m-lead { font-size: 21px !important; color: var(--text) !important; }
+  .m-example { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+  .m-example p { margin: 0; font-size: 17px; }
+  .m-example .eq { font-family: var(--display); font-weight: 750; font-size: 22px; font-stretch: 85%; margin-top: 6px; color: var(--text); }
+
+  .flow { display: grid; grid-template-columns: 1fr 28px 1fr 28px 1fr; align-items: center; gap: 8px; margin: 8px 0; }
+  .flow-col { display: grid; gap: 10px; }
+  .node { border-radius: 10px; padding: 12px 14px; border: 1px solid var(--line); background: var(--panel); }
+  .node b { display: block; font-size: 15.5px; line-height: 1.25; }
+  .node span { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.4; margin-top: 3px; }
+  .node.model { border-color: #3E58A8; background: linear-gradient(180deg, rgba(79,124,255,0.16), rgba(79,124,255,0.05)); }
+  .node.out { border-color: #6A4FB8; background: linear-gradient(180deg, rgba(160,123,255,0.18), rgba(160,123,255,0.05)); }
+  .flow-arrow { height: 2px; background: var(--grad); position: relative; }
+  .flow-arrow::after {
+    content: ""; position: absolute; right: -2px; top: -5px;
+    border-left: 8px solid var(--violet); border-top: 6px solid transparent; border-bottom: 6px solid transparent;
+  }
+
+  .scale { display: grid; gap: 8px; margin: 8px 0 4px; }
+  .scale-row { display: grid; grid-template-columns: 130px 1fr 48px; gap: 12px; align-items: center; font-size: 15px; }
+  .scale-row .track { height: 14px; background: var(--panel-2); border-radius: 99px; overflow: hidden; }
+  .scale-row .fill { height: 100%; background: var(--grad); border-radius: 99px; }
+  .scale-row b { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .fgroups { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 12px; }
+  .fgroups div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .fgroups p { font-family: var(--display); font-size: 15px; line-height: 1.5; margin: 0; color: #C4CEDF; }
+
+  .tiers { display: grid; gap: 10px; margin: 8px 0; }
+  .tier { display: grid; grid-template-columns: 90px 1fr 170px; gap: 12px; align-items: center; font-size: 15px; }
+  .tier .pair { display: grid; gap: 3px; }
+  .tier .track { height: 10px; background: var(--panel-2); border-radius: 99px; overflow: hidden; }
+  .tier .real { height: 100%; background: #DCE3EF; border-radius: 99px; }
+  .tier .model { height: 100%; background: var(--grad); border-radius: 99px; }
+  .tier .nums { color: var(--muted); font-size: 13.5px; text-align: right; font-variant-numeric: tabular-nums; }
+  .legend-line { font-family: var(--display) !important; font-size: 14px !important; color: var(--muted) !important; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .sw { display: inline-block; width: 22px; height: 8px; border-radius: 99px; }
+  .sw-real { background: #DCE3EF; }
+  .sw-model { background: var(--grad); margin-left: 12px; }
+
+  .linkbtn {
+    font: inherit; font-weight: 650; color: #fff; background: none; cursor: pointer;
+    border: 1px solid var(--blue); border-radius: 999px; padding: 8px 16px; margin-top: 4px;
+  }
+  .linkbtn:hover { background: rgba(91, 140, 255, 0.12); }
+  .gloss { display: grid; gap: 14px; margin: 0; }
+  .gloss dt { font-weight: 750; font-size: 17px; }
+  .gloss dd { margin: 2px 0 0; font-family: var(--serif); font-size: 17px; line-height: 1.6; color: #C4CEDF; }
+
+  footer { margin: 80px 0 0; padding: 24px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+
+  @media (max-width: 900px) {
+    .legend { grid-template-columns: 1fr 1fr; }
+    .m-layout { grid-template-columns: 1fr; gap: 8px; }
+    .m-toc { position: static; }
+    .m-toc ol { display: flex; flex-wrap: wrap; gap: 6px; border: 0; }
+    .m-toc button { border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; margin: 0; font-size: 14px; }
+    .flow { grid-template-columns: 1fr; }
+    .flow-arrow { width: 2px; height: 22px; margin: 0 auto; background: linear-gradient(180deg, #4F7CFF, #A07BFF); }
+    .flow-arrow::after { right: -5px; top: auto; bottom: -2px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid var(--violet); border-bottom: 0; }
+  }
+  @media (max-width: 720px) {
+    .board li { grid-template-columns: 3.2rem 1fr; column-gap: 14px; row-gap: 6px; }
+    .board .rk { font-size: 42px; }
+    .board .scorecell { grid-column: 2; }
+    .legend { grid-template-columns: 1fr; }
+    .barrow { grid-template-columns: 1fr 52px; }
+    .pf-cards { grid-template-columns: 1fr; }
+    .fgroups { grid-template-columns: 1fr; }
+    .tier { grid-template-columns: 70px 1fr; }
+    .tier .nums { grid-column: 2; text-align: left; }
+    .scale-row { grid-template-columns: 100px 1fr 40px; }
+    .kv { grid-template-columns: repeat(2, 1fr); }
+    .avatar { width: 84px; height: 84px; font-size: 34px; }
+    .pf-banner { padding: 20px 18px; }
+    .barrow .track { grid-column: 1 / -1; grid-row: 2; }
+    .hide-sm { display: none; }
+    .full, .rec { display: none; }
+    .abbr { display: inline; font-weight: 650; }
+    .controls input { width: 100%; }
+    .controls label:first-child { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="who" id="who"></span>
+    <nav id="links"></nav>
+  </header>
+
+  <div id="mainView">
+  <div class="hero">
+    <h1>Can college stats out-draft the NBA?</h1>
+    <p class="answer" id="answer"></p>
+    <p class="asof" id="asof"></p>
+  </div>
+
+  <div id="tabsAnchor"></div>
+  <div class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-board" aria-controls="board" aria-selected="true">Big board</button>
+    <button role="tab" id="tab-mock" aria-controls="mock" aria-selected="false" tabindex="-1">Mock draft</button>
+    <button role="tab" id="tab-games" aria-controls="games" aria-selected="false" tabindex="-1">Upcoming games</button>
+    <button role="tab" id="tab-results" aria-controls="results" aria-selected="false" tabindex="-1">Results</button>
+    <button role="tab" id="tab-method" aria-controls="method" aria-selected="false" tabindex="-1">How it works</button>
+  </div>
+
+  <section role="tabpanel" id="board" aria-labelledby="tab-board">
+    <ol class="board" id="top10" aria-label="Top 10 prospects"></ol>
+
+    <h2>The full board</h2>
+    <p class="lede">Every qualifying college player, ranked by Score. Click a player for more stats.</p>
+    <dl class="legend">
+      <div><dt>BPM</dt><dd>Points per 100 possessions he adds over an average college player, estimated from his box score. 0 is average, +5 very good, +10 star level. Runs high early in the season against weaker opponents.</dd></div>
+      <div><dt>Recruit</dt><dd>His recruiting rating coming out of high school, on a 0 to 100 scale. 95 and up is elite, 80 to 90 is solid, and 0 means he wasn't rated.</dd></div>
+      <div><dt>Value if drafted</dt><dd>Projected value over his first four NBA seasons if he gets drafted. For scale, top-5 picks averaged about 4, late first-rounders about 1.5, second-rounders about 0.5.</dd></div>
+      <div><dt>Score</dt><dd>His chance of being drafted times his value if drafted. It's what he's worth once you account for the chance he doesn't get picked at all. The board is ranked by this.</dd></div>
+    </dl>
+    <div class="controls">
+      <label>Search players or teams<input id="q" type="search" placeholder="Try Kansas or Stokes"></label>
+      <label>Class<select id="cls"><option value="">All</option><option>Fr</option><option>So</option><option>Jr</option><option>Sr</option></select></label>
+      <label>Conference<select id="conf"><option value="">All</option></select></label>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr id="thead"></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="more" id="more"></div>
+    <p class="note">Stats are this season's actual numbers. Early in the season the model blends them with what's typical for a player's class and recruiting tier, and trusts them more as games pile up. Age is estimated from class year for current players.</p>
+  </section>
+
+  <section role="tabpanel" id="mock" aria-labelledby="tab-mock" hidden>
+    <h2>Mock draft</h2>
+    <p class="lede" id="mockLede"></p>
+    <div class="tablewrap"><table>
+      <thead><tr>
+        <th>Pick</th><th class="l">Team</th><th class="l">Player</th><th class="l hide-sm">School</th>
+        <th class="hide-sm">Class</th><th class="hide-sm">Ht</th><th>PPG</th><th>RPG</th><th>APG</th><th>Score</th>
+      </tr></thead>
+      <tbody id="mockBody"></tbody>
+    </table></div>
+    <p class="note">The order is every NBA team sorted from worst record to best as of the date above. It ignores the lottery and traded picks, and it only includes college players, so international and G League prospects aren't here.</p>
+  </section>
+
+  <section role="tabpanel" id="games" aria-labelledby="tab-games" hidden>
+    <h2>Upcoming games</h2>
+    <p class="lede" id="gamesLede">When to watch the board's top 10 next.</p>
+    <div class="games" id="gamesGrid"></div>
+  </section>
+
+  <section role="tabpanel" id="results" aria-labelledby="tab-results" hidden>
+    <h2>Did it beat the draft?</h2>
+    <p class="lede" id="resultsLede"></p>
+    <div class="bars" id="bars"></div>
+    <p class="note" id="resultsNote"></p>
+
+    <div id="robust" hidden>
+      <h3 class="subhead">Does it hold up on other outcomes?</h3>
+      <p class="lede">The main target leans toward the draft: VORP grows with minutes, and teams give minutes to the players they drafted high. So the same comparison was rerun on four other ways of measuring success, each with its own model. The range shows how much the blend's edge over draft order moves when the test players are re-sampled 1,000 times. If the whole range is above zero, the edge is unlikely to be luck.</p>
+      <div class="tablewrap"><table>
+        <thead><tr>
+          <th class="l">Outcome</th><th class="hide-sm">Measured by</th><th>Draft order</th><th>Model</th><th>Blend</th>
+          <th>Blend vs draft, 90% range</th><th class="hide-sm">Blend won</th>
+        </tr></thead>
+        <tbody id="robBody"></tbody>
+      </table></div>
+    </div>
+
+    <h3 class="subhead">When the model and the NBA disagreed</h3>
+    <p class="lede">The test-set players where the model's ranking and the actual draft order were furthest apart. Ranks are among the college players in that draft class. The highlighted column is whoever came closer to how the player's first four seasons actually ranked.</p>
+    <div class="tablewrap"><table>
+      <thead><tr>
+        <th class="l">Draft</th><th class="l">Player</th><th>Pick</th>
+        <th>NBA had him</th><th>Model had him</th><th>Actually finished</th>
+      </tr></thead>
+      <tbody id="dis"></tbody>
+    </table></div>
+  </section>
+
+  <section role="tabpanel" id="method" aria-labelledby="tab-method" hidden>
+    <div class="m-layout">
+      <nav class="m-toc" aria-label="On this page">
+        <p class="m-toc-title">On this page</p>
+        <ol id="mToc"></ol>
+      </nav>
+      <div class="m-body">
+
+        <article class="m-sec" id="m-question" data-title="The question">
+          <h2>How the model works</h2>
+          <p class="m-lead">Every June, NBA teams rank a few hundred college players with access to film, interviews, workouts and medical reports. This project asks how close you can get with none of that: only box scores, age, size and recruiting ratings.</p>
+          <p>For every college player, the model answers two questions and multiplies the answers together.</p>
+          <div class="formula">Score = chance of being drafted &times; value if drafted</div>
+          <div class="m-example" id="mExample"></div>
+        </article>
+
+        <article class="m-sec" id="m-pipeline" data-title="The pipeline">
+          <h3>The pipeline</h3>
+          <div class="flow" aria-label="Data flows from three sources into two models, which combine into the board score and the mock draft.">
+            <div class="flow-col">
+              <div class="node src"><b>Barttorvik</b><span>College stats for every player, 2009 to now</span></div>
+              <div class="node src"><b>Basketball Reference</b><span>Draft classes, NBA seasons, birthdates</span></div>
+              <div class="node src"><b>ESPN</b><span>Logos, schedules, game logs, NBA standings</span></div>
+            </div>
+            <div class="flow-arrow" aria-hidden="true"></div>
+            <div class="flow-col">
+              <div class="node model"><b>Stage 1: Will he be drafted?</b><span>Trained on every college player, drafted or not</span></div>
+              <div class="node model"><b>Stage 2: How good if drafted?</b><span>Trained on drafted players and their first four NBA seasons</span></div>
+            </div>
+            <div class="flow-arrow" aria-hidden="true"></div>
+            <div class="flow-col">
+              <div class="node out"><b>Score</b><span>Chance &times; value</span></div>
+              <div class="node out"><b>Big board and mock draft</b><span>Ranked by score, matched to NBA draft order</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="m-sec" id="m-data" data-title="The data">
+          <h3>The data</h3>
+          <p>College stats come from Barttorvik, which publishes per-possession stats, recruiting ratings and adjusted metrics like BPM for every Division I player. NBA outcomes come from Basketball Reference: every draft class from 2010 to 2022, every NBA season since, and each drafted player's birthdate for age on draft night.</p>
+          <p id="mDataCounts"></p>
+          <p>Matching the two sites took work. Players go by different names on each (Mo Bamba is Mohamed Bamba on Barttorvik, Bones Hyland is Nah'Shon Hyland, Dewan Hernandez played college ball as Dewan Huell), so names are matched by last name and school, with a short manual list for the rest. Players who never played a college game, like Shaedon Sharpe, are left out.</p>
+        </article>
+
+        <article class="m-sec" id="m-success" data-title="Measuring success">
+          <h3>Measuring success</h3>
+          <p>"Success" is a player's <strong>VORP over his first four NBA seasons</strong>. VORP (value over replacement player) estimates how much a player contributes compared with a freely available fill-in, so it rewards both quality and playing time. Four seasons covers a rookie contract and gives every draft class the same window.</p>
+          <p>One adjustment: any season below replacement level counts as zero. Without it, a lottery pick who struggled through heavy minutes on a rebuilding team scored worse than a second-rounder who never played, which punished teams for playing their picks. A below-replacement season is worth about as much as not playing, since a team could always swap in a replacement-level player.</p>
+          <p>For scale, here's what drafted college players actually averaged:</p>
+          <div class="scale" id="mScale"></div>
+        </article>
+
+        <article class="m-sec" id="m-features" data-title="What it looks at">
+          <h3>What the model looks at</h3>
+          <p>Everything the model uses is known on draft night. Draft position itself is never an input, because it's the thing being tested against.</p>
+          <div class="fgroups">
+            <div><h4>Age and experience</h4><p>Age on draft night and class year. A freshman who matches a senior's production is usually the better prospect, because he has more growing left. This is one of the strongest signals in draft research.</p></div>
+            <div><h4>Size</h4><p>Height. Length and size translate to the NBA in ways that box scores don't fully capture.</p></div>
+            <div><h4>Pedigree</h4><p>Recruiting rating, an extra signal for elite recruits, and whether he plays in a power conference. Scouts' opinions before college carry real information, and the jump from a 90 to a 99 rating matters far more than from 80 to 89.</p></div>
+            <div><h4>Overall impact</h4><p>BPM and its offensive and defensive halves, offensive rating, usage rate and share of team minutes.</p></div>
+            <div><h4>Shooting</h4><p>True shooting, free throw percentage, three-point percentage and volume, and finishing at the rim. Free throw percentage is a quiet favorite: it's a good read on shooting touch that the NBA three-point line will test.</p></div>
+            <div><h4>Playmaking and defense</h4><p>Assist, turnover, rebound, steal and block rates. Steals and blocks often flag athleticism that translates to the NBA even when the rest of the stat line is modest.</p></div>
+          </div>
+          <p class="note" id="mFeatCount"></p>
+        </article>
+
+        <article class="m-sec" id="m-stage1" data-title="Stage 1: who gets drafted">
+          <h3>Stage 1: who gets drafted</h3>
+          <p id="mStage1"></p>
+          <p>Two models compete here, logistic regression and gradient boosting, and the one that's more precise on the test seasons is kept. Gradient boosting can learn sharp cutoffs, like the fact that nearly every top recruit gets drafted while recruits just outside the top tier often don't.</p>
+          <div id="mTierWrap" hidden>
+            <p>The check that matters most: for freshmen in each recruiting tier, how often did they actually get drafted, and did the model know?</p>
+            <div class="tiers" id="mTiers"></div>
+            <p class="legend-line"><span class="sw sw-real"></span>Actually drafted <span class="sw sw-model"></span>Model's average prediction</p>
+          </div>
+        </article>
+
+        <article class="m-sec" id="m-stage2" data-title="Stage 2: how good if drafted">
+          <h3>Stage 2: how good if drafted</h3>
+          <p>The second stage only looks at players who were drafted and predicts their four-year value. Two models compete again: ridge regression, a straightforward weighted sum of the features, and gradient boosting, which can find interactions between them.</p>
+          <p id="mStage2"></p>
+          <p>Why not use only this stage? Because a model trained on drafted players has never seen the thousands of productive college players who went undrafted. On its own, it treated every efficient, unrated big man from a small school like the rare one who made it. That's selection bias, and stage 1 exists to correct it.</p>
+        </article>
+
+        <article class="m-sec" id="m-shrink" data-title="Early-season stats">
+          <h3>Early-season stats</h3>
+          <p>In December, most players have played about ten games, many against weak non-conference opponents. A freshman shooting 77% true shooting through nine games is probably not a 77% shooter. Scouts treat early games as an update to what they already believed, and the board does the same.</p>
+          <p>Each player's stats are blended with the typical full-season line for players of his class and recruiting tier:</p>
+          <div class="formula" id="mShrinkFormula"></div>
+          <p id="mShrinkText"></p>
+          <p>The board always displays a player's actual numbers. Only the model sees the blended ones.</p>
+        </article>
+
+        <article class="m-sec" id="m-testing" data-title="How it's tested">
+          <h3>How it's tested</h3>
+          <p>The model learns from the 2010 to 2018 drafts and is graded on 2019 to 2022, drafts it has never seen. Splitting by year, instead of shuffling players randomly, is how the model would actually be used: learn from the past, predict the future.</p>
+          <p>The grade is a <strong>rank correlation</strong>, computed within each draft class and then averaged. For each class, it asks how closely a ranking of players matches how their first four seasons actually ranked. A score of 1.0 would be a perfect ranking, and 0 is no better than random. The same grade is given to the actual draft order, so the model and NBA teams are judged on the same scale.</p>
+          <p>The model is also blended 50/50 with draft order, which asks a different question: even if the model alone doesn't beat NBA teams, does it know something they missed?</p>
+          <p id="mTestResult"></p>
+          <button type="button" class="linkbtn" data-goto="results">See the full results</button>
+        </article>
+
+        <article class="m-sec" id="m-robust" data-title="Does it hold up?">
+          <h3>Does it hold up?</h3>
+          <p>The main target has a lean built in. VORP grows with minutes, and teams give minutes to the players they drafted high, so draft order gets a head start on this test. To check whether the results depend on that, the same comparison was rerun on four other outcomes, each with its own model:</p>
+          <ul>
+            <li><strong>Raw VORP,</strong> where bad seasons count against a player</li>
+            <li><strong>Per-minute impact,</strong> BPM for players with 1,000+ NBA minutes, which removes the minutes head start</li>
+            <li><strong>Best single season,</strong> which measures ceiling instead of early-career volume</li>
+            <li><strong>Rotation player,</strong> a yes/no for 3,000+ minutes in four seasons</li>
+          </ul>
+          <p>Each comparison is re-run on 1,000 re-samples of the test players, to tell a real edge from luck.</p>
+          <p id="mRobust"></p>
+          <button type="button" class="linkbtn" data-goto="results">See the robustness table</button>
+        </article>
+
+        <article class="m-sec" id="m-fixes" data-title="What went wrong">
+          <h3>What went wrong, and what I changed</h3>
+          <p><strong>The target punished teams for playing their picks.</strong> The first version used raw VORP. About 42% of drafted players finished with negative four-year VORP, often high picks on rebuilding teams, so a lottery pick who played a lot ranked below a second-rounder who never played. Draft slot correlated 0.67 with minutes but only 0.24 with raw VORP. Counting each below-replacement season as zero fixed it.</p>
+          <p><strong>The board loved unrated big men from small schools.</strong> The value model had only ever seen drafted players, so it couldn't tell a productive unrated center apart from the rare one who made it. Adding stage 1, trained on everyone, fixed it.</p>
+          <p><strong>The recruiting column was backwards.</strong> I read Barttorvik's recruiting field as a rank, where lower is better, and gave unrated players a 150. It's actually a rating where higher is better, so every unrated player looked like the top recruit in the country.</p>
+          <p><strong>The consensus No. 1 recruit ranked 39th.</strong> Tyran Stokes, the top recruit in the 2026 class, landed outside the top 100 on the first board and 39th after adding stage 1, with only a 44% draft chance. Eight games of early-season stats were outweighing everything known about him coming in. Two fixes followed: an extra signal for elite recruiting ratings, and the early-season blending described above.</p>
+        </article>
+
+        <article class="m-sec" id="m-limits" data-title="Limitations">
+          <h3>Limitations</h3>
+          <ul>
+            <li>Only players who played college basketball are included. International and G League prospects aren't on the board, which matters a lot for the mock draft.</li>
+            <li>The test set is four draft classes. Small differences between models can be luck, which is why the re-sampling ranges are shown.</li>
+            <li>Teams know things a box score doesn't: medicals, interviews, workouts, film and how a player fits their system.</li>
+            <li>Current players' ages are estimated from class year until real birthdates are added for them.</li>
+            <li>The mock draft orders teams by record and ignores the lottery and traded picks.</li>
+          </ul>
+        </article>
+
+        <article class="m-sec" id="m-glossary" data-title="Glossary">
+          <h3>Glossary</h3>
+          <dl class="gloss">
+            <div><dt>BPM (Box Plus-Minus)</dt><dd>Points per 100 possessions a player adds over an average player, estimated from his box score. 0 is average, +5 very good, +10 star level.</dd></div>
+            <div><dt>VORP (Value Over Replacement Player)</dt><dd>BPM converted into total value, accounting for playing time, compared with a freely available replacement-level player.</dd></div>
+            <div><dt>True shooting (TS%)</dt><dd>Points scored per shooting attempt, counting threes and free throws. College average is roughly 53 to 55%.</dd></div>
+            <div><dt>Usage rate</dt><dd>The share of his team's possessions a player uses while he's on the floor, by shooting, getting to the line or turning it over.</dd></div>
+            <div><dt>Recruiting rating</dt><dd>Barttorvik's 0 to 100 rating of a player coming out of high school. 95 and up is elite, 0 means unrated.</dd></div>
+            <div><dt>Rank correlation</dt><dd>How closely two rankings agree, from -1 (opposite) to 1 (identical). Used here to compare a predicted ranking of a draft class with how the players actually turned out.</dd></div>
+            <div><dt>AUC</dt><dd>For yes/no outcomes: the chance the model ranks a random "yes" above a random "no." 0.5 is a coin flip, 1.0 is perfect.</dd></div>
+            <div><dt>Ridge regression</dt><dd>A weighted sum of the features, with the weights kept small so the model doesn't overreact to any one stat. Works well with small datasets.</dd></div>
+            <div><dt>Gradient boosting</dt><dd>Many small decision trees added together, each correcting the last. Good at cutoffs and interactions, but needs more data to avoid overfitting.</dd></div>
+            <div><dt>Selection bias</dt><dd>Drawing conclusions from a sample that was filtered in a way that skews the result, like learning only from players who were good enough to get drafted.</dd></div>
+          </dl>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <section id="profile" hidden aria-live="polite"></section>
+
+  <footer id="foot"></footer>
+</div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById("data").textContent);
+  const E = D.espn || {};
+  const $ = (id) => document.getElementById(id);
+  const num = (v) => v !== null && v !== undefined && !Number.isNaN(v);
+  const fmt = (v, d = 1) => num(v) ? Number(v).toFixed(d) : "";
+  const pct = (v) => num(v) ? Math.round(v * 100) + "%" : "";
+  const pct1 = (v) => num(v) ? (v * 100).toFixed(1) + "%" : "";
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const team = (t) => (E.teams || {})[t] || {};
+  const logo = (src, cls = "") => src ? `<img class="logo ${cls}" src="${esc(src)}" alt="" loading="lazy">` : "";
+  const P = E.players || {};
+  const plink = (p, text) => `<a class="plink" href="#player/${esc(p.key)}">${esc(text ?? p.player_name)}</a>`;
+  const n = (v) => { const x = parseFloat(v); return Number.isNaN(x) ? 0 : x; };
+  const made = (v) => String(v || "0-0").split("-").map(Number);
+  const gameDate = (iso, long) => {
+    const d = new Date(iso);
+    return Number.isNaN(+d) ? "" : d.toLocaleDateString(undefined, long ? { weekday: "short", month: "short", day: "numeric" } : { month: "numeric", day: "numeric" });
+  };
+  const resultCell = (g) => g.result ? `<span class="${g.result === "W" ? "res-w" : "res-l"}">${esc(g.result)}</span> ${esc(g.score)}` : esc(g.score);
+  const oppCell = (g) => `<span class="teamcell">${g.at_vs === "@" ? "at" : "vs"} ${logo(g.opp_logo)}${esc(g.opp_abbr || g.opp)}</span>`;
+  const LOG_COLS = ["MIN", "PTS", "REB", "AST", "STL", "BLK", "FG", "3PT", "FT", "TO"];
+  function logTable(games, cls = "") {
+    return `<table class="${cls}"><thead><tr><th class="l">Date</th><th class="l">Opp</th><th class="l">Result</th>` +
+      LOG_COLS.map((c) => `<th>${c}</th>`).join("") + `</tr></thead><tbody>` +
+      games.map((g) => `<tr><td class="l">${gameDate(g.date)}</td><td class="l">${oppCell(g)}</td><td class="l">${resultCell(g)}</td>` +
+        LOG_COLS.map((c) => `<td>${esc(g[c] ?? "")}</td>`).join("") + `</tr>`).join("") + `</tbody></table>`;
+  }
+  function averages(games) {
+    const gp = games.length;
+    if (!gp) return null;
+    const sum = (k) => games.reduce((a, g) => a + n(g[k]), 0);
+    const tot = (k) => games.reduce((a, g) => { const [m, t] = made(g[k]); return [a[0] + (m || 0), a[1] + (t || 0)]; }, [0, 0]);
+    const fg = tot("FG"), tp = tot("3PT"), ft = tot("FT");
+    return { gp, min: sum("MIN") / gp, pts: sum("PTS") / gp, reb: sum("REB") / gp, ast: sum("AST") / gp,
+      stl: sum("STL") / gp, blk: sum("BLK") / gp,
+      fg: fg[1] ? fg[0] / fg[1] : null, tp: tp[1] ? tp[0] / tp[1] : null, ft: ft[1] ? ft[0] / ft[1] : null };
+  }
+  const teamLink = (t) => {
+    const info = team(t);
+    const inner = `<span class="teamcell">${logo(info.logo)}${esc(t)}</span>`;
+    return info.url ? `<a href="${esc(info.url)}" target="_blank" rel="noopener">${inner}</a>` : inner;
+  };
+
+  // Header and footer
+  $("who").textContent = D.site.name;
+  $("links").innerHTML = D.site.links.map((l) => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join("");
+  $("foot").innerHTML = `Built by ${esc(D.site.name)}. Board updated ${esc(D.board_date)}.` +
+    (D.site.repo ? ` <a href="${esc(D.site.repo)}">Code on GitHub</a>.` : "");
+
+  // Hero answer, written from the results
+  const r = D.metrics.rank_correlation, best = D.metrics.best_model;
+  const yrs = D.metrics.test_drafts.join(" to ");
+  let answer;
+  if (r[best] > r.draft_slot) {
+    answer = `On the ${yrs} drafts, yes. Using stats alone, the model ranked players' early careers more closely (${fmt(r[best], 2)}) than the actual draft order did (${fmt(r.draft_slot, 2)}).`;
+  } else if (r.blend > r.draft_slot) {
+    answer = `Not on its own, but it adds something. On the ${yrs} drafts, stats alone ranked careers at ${fmt(r[best], 2)} against the draft's ${fmt(r.draft_slot, 2)}. Combined with draft position, they edged ahead at ${fmt(r.blend, 2)}.`;
+  } else {
+    answer = `Not yet. On the ${yrs} drafts, stats alone ranked careers at ${fmt(r[best], 2)}, against ${fmt(r.draft_slot, 2)} for the actual draft order. Here's the live board and what I learned building it.`;
+  }
+  $("answer").textContent = answer;
+  $("asof").textContent = `Live 2027 board as of ${D.board_date}.`;
+
+  // Tabs
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  let lastTab = "board", mainScroll = 0;
+  function show(id, focus, keepScroll) {
+    lastTab = id;
+    tabs.forEach((t) => {
+      const on = t.getAttribute("aria-controls") === id;
+      t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute("aria-controls")).hidden = !on;
+      if (on && focus) t.focus();
+    });
+    if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+    // If the reader had scrolled past the tabs, jump back so the new tab starts at its top.
+    if (keepScroll) return;
+    const barTop = $("tabsAnchor").getBoundingClientRect().top + window.scrollY;
+    if (window.scrollY > barTop) window.scrollTo({ top: barTop });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => show(t.getAttribute("aria-controls")));
+    t.addEventListener("keydown", (e) => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) show(tabs[(i + d + tabs.length) % tabs.length].getAttribute("aria-controls"), true);
+    });
+  });
+
+
+  // Top 10
+  const maxScore = Math.max(...D.board.map((p) => p.board_score), 0.0001);
+  $("top10").innerHTML = D.board.slice(0, 10).map((p, i) => `
+    <li style="animation-delay:${i * 60}ms">
+      <span class="rk">${p.rank}</span>
+      <div><div class="nm">${plink(p)}</div>
+        <div class="meta">${logo(team(p.team).logo)}<span>${esc(p.team)}, ${esc(p.yr)}, ${esc(p.ht)}</span></div></div>
+      <div class="scorecell"><div class="score">${fmt(p.ppg)} PPG, ${fmt(p.rpg)} RPG, ${fmt(p.apg)} APG. Score ${fmt(p.board_score, 2)}</div>
+        <div class="bar"><span style="width:${Math.max(0, p.board_score / maxScore * 100)}%"></span></div></div>
+    </li>`).join("");
+
+  // Full board
+  const cols = [
+    { k: "rank", t: "Rank", c: "rk" },
+    { k: "player_name", t: "Player", c: "l player", s: true },
+    { k: "team", t: "Team", c: "l hide-sm", s: true },
+    { k: "yr", t: "Class", c: "l hide-sm", s: true },
+    { k: "ht", t: "Ht", c: "hide-sm", s: true },
+    { k: "ppg", t: "PPG", d: 1 },
+    { k: "rpg", t: "RPG", d: 1, c: "hide-sm" },
+    { k: "apg", t: "APG", d: 1, c: "hide-sm" },
+    { k: "bpm", t: "BPM", d: 1 },
+    { k: "rec_score", t: "Recruit", d: 0, c: "hide-sm" },
+    { k: "p_drafted", t: "Draft chance", p: true, c: "hide-sm" },
+    { k: "value_if_drafted", t: "Value if drafted", d: 2, c: "hide-sm" },
+    { k: "board_score", t: "Score", d: 2, c: "score" },
+  ];
+  let sortKey = "rank", sortDir = 1, shown = 50;
+  const open = new Set();
+  $("thead").innerHTML = cols.map((c) =>
+    `<th class="${c.c || ""}" aria-sort="${c.k === "rank" ? "ascending" : "none"}" data-k="${c.k}"><button type="button">${c.t}</button></th>`).join("");
+  [...new Set(D.board.map((p) => p.conf))].sort().forEach((cf) => {
+    const o = document.createElement("option"); o.textContent = cf; $("conf").appendChild(o);
+  });
+
+  function cell(p, c) {
+    if (c.k === "player_name") return `<button type="button" aria-expanded="${open.has(p.rank)}" data-r="${p.rank}">${esc(p.player_name)}</button>`;
+    if (c.k === "team") return teamLink(p.team);
+    const v = p[c.k];
+    return c.p ? pct(v) : (c.d !== undefined ? fmt(v, c.d) : esc(v));
+  }
+  function details(p) {
+    const s = [["Games", fmt(p.gp, 0)], ["MPG", fmt(p.mpg)], ["SPG", fmt(p.spg)], ["BPG", fmt(p.bpg)],
+      ["FG%", pct1(p.fg_pct)], ["3P%", pct1(p.tp_pct)], ["FT%", pct1(p.ft_per)], ["TS%", fmt(p.ts_per) + "%"],
+      ["Usage", fmt(p.usg) + "%"], ["Recruit", fmt(p.rec_score, 0)], ["Draft chance", pct(p.p_drafted)],
+      ["Value if drafted", fmt(p.value_if_drafted, 2)]];
+    const info = team(p.team);
+    return `<tr class="details"><td colspan="${cols.length}"><div class="statgrid">` +
+      s.map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join("") +
+      `<div><b>${teamLink(p.team)}</b><span>${info.url ? "Team page on ESPN" : esc(p.conf)}</span></div>` +
+      `</div>` +
+      (P[p.key] && P[p.key].games.length
+        ? `<div class="mini"><h4>Last ${Math.min(5, P[p.key].games.length)} games</h4><div class="tablewrap">${logTable(P[p.key].games.slice(0, 5))}</div></div>`
+        : `<p class="note" style="margin-left:22px">Game logs are loaded for the top 100 players.</p>`) +
+      `<a class="profile-link plink" href="#player/${esc(p.key)}">View full profile</a>` +
+      `</td></tr>`;
+  }
+  function rows() {
+    const q = $("q").value.trim().toLowerCase(), cls = $("cls").value, cf = $("conf").value;
+    return D.board
+      .filter((p) => (!q || (p.player_name + " " + p.team).toLowerCase().includes(q)) &&
+                     (!cls || p.yr === cls) && (!cf || p.conf === cf))
+      .sort((a, b) => {
+        const x = a[sortKey], y = b[sortKey];
+        if (typeof x === "string") return sortDir * x.localeCompare(y);
+        return sortDir * ((x ?? -Infinity) - (y ?? -Infinity));
+      });
+  }
+  function render() {
+    const all = rows(), list = all.slice(0, shown);
+    $("tbody").innerHTML = list.length ? list.map((p) =>
+      `<tr class="row">` + cols.map((c) => `<td class="${c.c || ""}">${cell(p, c)}</td>`).join("") + "</tr>" +
+      (open.has(p.rank) ? details(p) : "")).join("")
+      : `<tr><td class="l" colspan="${cols.length}"><p class="empty">No players match. Clear the search or filters to see the full board.</p></td></tr>`;
+    $("more").innerHTML = all.length > shown ? `<button type="button" class="btn" id="moreBtn">Show all ${all.length} players</button>` : "";
+    if ($("moreBtn")) $("moreBtn").onclick = () => { shown = Infinity; render(); };
+  }
+  $("tbody").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-r]");
+    if (!b) return;
+    const rk = Number(b.dataset.r);
+    open.has(rk) ? open.delete(rk) : open.add(rk);
+    render();
+    const again = document.querySelector(`button[data-r="${rk}"]`);
+    if (again) again.focus();
+  });
+  document.querySelectorAll("#thead th").forEach((th) => {
+    th.querySelector("button").onclick = () => {
+      const k = th.dataset.k, isText = cols.find((c) => c.k === k).s;
+      sortDir = sortKey === k ? -sortDir : ((k === "rank" || isText) ? 1 : -1);
+      sortKey = k;
+      document.querySelectorAll("#thead th").forEach((h) => h.setAttribute("aria-sort", "none"));
+      th.setAttribute("aria-sort", sortDir === 1 ? "ascending" : "descending");
+      render();
+    };
+  });
+  ["q", "cls", "conf"].forEach((id) => $(id).addEventListener("input", () => { shown = 50; render(); }));
+  render();
+
+  // Mock draft
+  const fetched = E.fetched_at ? new Date(E.fetched_at).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" }) : "";
+  if (E.nba_order && E.nba_order.length) {
+    $("mockLede").textContent = `If the draft were today: NBA teams in order of record as of ${fetched}, each taking the best player left on the board.`;
+    let prevRound = 0;
+    $("mockBody").innerHTML = E.nba_order.map((t, i) => {
+      const p = D.board[i];
+      if (!p) return "";
+      const head = t.round !== prevRound ? `<tr class="round"><td colspan="10">${t.round === 1 ? "First round" : "Second round"}</td></tr>` : "";
+      prevRound = t.round;
+      return head + `<tr class="row">
+        <td class="rk">${t.pick}</td>
+        <td class="l"><span class="teamcell">${logo(t.logo)}<span><span class="full">${esc(t.team)}</span><span class="abbr">${esc(t.abbr)}</span> <span class="rec">${t.wins}-${t.losses}</span></span></span></td>
+        <td class="l"><b>${plink(p)}</b></td>
+        <td class="l hide-sm">${teamLink(p.team)}</td>
+        <td class="hide-sm">${esc(p.yr)}</td><td class="hide-sm">${esc(p.ht)}</td>
+        <td>${fmt(p.ppg)}</td><td>${fmt(p.rpg)}</td><td>${fmt(p.apg)}</td>
+        <td class="score">${fmt(p.board_score, 2)}</td></tr>`;
+    }).join("");
+  } else {
+    $("mockLede").textContent = "";
+    $("mockBody").innerHTML = `<tr><td colspan="10" class="l"><p class="empty">No NBA standings loaded. Run fetch_espn.py, then build_site.py.</p></td></tr>`;
+  }
+
+  // Upcoming games
+  const S = E.schedules || {};
+  const when = (iso) => {
+    const d = new Date(iso);
+    return Number.isNaN(d) ? "" : d.toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  };
+  if (Object.keys(S).length) {
+    $("gamesLede").textContent = `When to watch the board's top 10 next. Schedules as of ${fetched}, shown in your time zone.`;
+    $("gamesGrid").innerHTML = D.board.slice(0, 10).map((p) => {
+      const s = S[p.team];
+      const games = s && s.upcoming.length
+        ? `<ul>${s.upcoming.map((g) => `<li>
+            <span class="opp">${g.where} ${logo(g.opp_logo)}${esc(g.opponent)}</span>
+            <span class="when">${when(g.date)}${g.tv ? "<br>" + esc(g.tv) : ""}</span></li>`).join("")}</ul>`
+        : `<p class="empty">No upcoming games listed.</p>`;
+      const last = s && s.last ? `<p class="last">Last game: <span class="${s.last.result.startsWith("W") ? "win" : "loss"}">${esc(s.last.result)}</span> ${s.last.where} ${esc(s.last.opponent)}</p>` : "";
+      return `<article class="game-card"><header>
+          <span class="gr">${p.rank}</span>${logo(team(p.team).logo, "lg")}
+          <div><div class="gn">${plink(p)}</div><div class="gt">${esc(p.team)}, ${esc(p.yr)}</div></div>
+        </header>${games}${last}</article>`;
+    }).join("");
+  } else {
+    $("gamesGrid").innerHTML = `<p class="empty">No schedules loaded. Run fetch_espn.py, then build_site.py.</p>`;
+  }
+
+  // Results
+  const m = D.metrics;
+  $("resultsLede").textContent =
+    `Trained on the ${m.train_drafts.join(" to ")} drafts and tested on ${m.test_drafts.join(" to ")} (${m.n_test} college players). ` +
+    `The score is how closely each method's ranking of a draft class matched how those players' first four seasons actually ranked, averaged across classes. Higher is better, and 1.0 would be perfect.`;
+  const bars = [
+    { k: "draft_slot", t: "Actual draft order", sub: "what NBA teams did", cls: "slot" },
+    { k: "ridge", t: "Ridge regression", sub: "college stats only", cls: best === "ridge" ? "best" : "" },
+    { k: "gbm", t: "Gradient boosting", sub: "college stats only", cls: best === "gbm" ? "best" : "" },
+    { k: "blend", t: "Draft order + model", sub: "50/50 blend", cls: "" },
+  ];
+  const maxR = Math.max(...bars.map((b) => r[b.k] || 0), 0.5);
+  $("bars").innerHTML = bars.filter((b) => r[b.k] !== undefined).map((b) => `
+    <div class="barrow ${b.cls}">
+      <div>${b.t}<small>${b.sub}</small></div>
+      <div class="track" role="img" aria-label="${b.t}: ${fmt(r[b.k], 3)}"><div class="fill" style="width:${Math.max(0, r[b.k] / maxR * 100)}%"></div></div>
+      <div class="val">${fmt(r[b.k], 2)}</div>
+    </div>`).join("");
+  $("resultsNote").textContent = D.draft_prob
+    ? `The first stage, which picks out who gets drafted at all, found ${pct(D.draft_prob.models[D.draft_prob.best_model].top60_share)} of each test year's drafted college players in its top 60, out of thousands of candidates.`
+    : "";
+  if (D.robustness && D.robustness.length) {
+    $("robust").hidden = false;
+    const sgn = (v) => (v > 0 ? "+" : "") + fmt(v, 3);
+    $("robBody").innerHTML = D.robustness.map((x) => {
+      const sure = x.ci_low > 0;
+      return `<tr>
+        <td class="l"><b>${esc(x.label)}</b></td><td class="hide-sm">${esc(x.metric === "AUC" ? "AUC" : "Rank correlation")}</td>
+        <td>${fmt(x.draft_slot, 2)}</td><td>${fmt(x.model, 2)}</td>
+        <td class="${x.blend > x.draft_slot ? "won" : ""}">${fmt(x.blend, 2)}</td>
+        <td>${sgn(x.ci_low)} to ${sgn(x.ci_high)}${sure ? " (above zero)" : ""}</td>
+        <td class="hide-sm">${pct(x.blend_wins_share)}</td></tr>`;
+    }).join("");
+  }
+  $("dis").innerHTML = D.disagreements.map((p) => {
+    const nbaErr = Math.abs(p.pick_rank - p.actual_rank), modelErr = Math.abs(p.model_rank - p.actual_rank);
+    return `<tr>
+      <td class="l">${p.draft_year}</td><td class="l"><b>${esc(p.nba_name)}</b></td><td>${fmt(p.pick, 0)}</td>
+      <td class="${nbaErr < modelErr ? "won" : ""}">${fmt(p.pick_rank, 0)}</td>
+      <td class="${modelErr < nbaErr ? "won" : ""}">${fmt(p.model_rank, 0)}</td>
+      <td>${fmt(p.actual_rank, 0)}</td></tr>`;
+  }).join("");
+
+  // ---------- How it works page ----------
+  (function methodPage() {
+    const M = D.method || {}, DP = D.draft_prob, R = D.robustness || [];
+    const top = D.board[0];
+    if (top) {
+      $("mExample").innerHTML = `<p>Take the current No. 1, ${plink(top)} of ${esc(top.team)}. The model gives him a ${pct(top.p_drafted)} chance of being drafted and projects ${fmt(top.value_if_drafted, 2)} in value if he is.</p>
+        <p class="eq">${pct(top.p_drafted)} &times; ${fmt(top.value_if_drafted, 2)} = ${fmt(top.board_score, 2)}</p>`;
+    }
+    const n = D.metrics.n_train + D.metrics.n_test;
+    $("mDataCounts").textContent = `After matching, the model learns from ${n} drafted college players: ${D.metrics.n_train} from the ${D.metrics.train_drafts.join(" to ")} drafts for training and ${D.metrics.n_test} from ${D.metrics.test_drafts.join(" to ")} for testing.`;
+
+    const sc = M.value_scale || [];
+    const maxV = Math.max(...sc.map((x) => x.value), 0.01);
+    $("mScale").innerHTML = sc.map((x) => `<div class="scale-row"><span>${esc(x.range)}</span>
+      <div class="track"><div class="fill" style="width:${x.value / maxV * 100}%"></div></div><b>${fmt(x.value, 1)}</b></div>`).join("");
+
+    if (M.features) $("mFeatCount").textContent = `${M.features.length} features in all.`;
+
+    if (DP) {
+      const b = DP.models[DP.best_model];
+      const pool = DP.n_train ? `${(DP.n_train + DP.n_test).toLocaleString()} college player-seasons` : "every qualifying college player-season";
+      const drafted = DP.n_train ? `, of which ${DP.n_train_drafted + DP.n_test_drafted} ended in a draft pick` : "";
+      const rate = DP.n_train ? (DP.n_train_drafted + DP.n_test_drafted) / (DP.n_train + DP.n_test) : 0.02;
+      $("mStage1").textContent = `The first stage learns from ${pool} from 2010 to 2022${drafted}. Only about ${fmt(rate * 100, 1)}% of college players who see real minutes get drafted in a given year, so this stage's job is to find the few dozen who will. On the test seasons, its top 60 each year contained ${pct(b.top60_share)} of the college players who were actually drafted (AUC ${fmt(b.auc, 2)}).`;
+      const tiers = (DP.freshmen_by_tier || []).filter((t) => t.freshmen >= 5);
+      if (tiers.length) {
+        $("mTierWrap").hidden = false;
+        $("mTiers").innerHTML = tiers.map((t) => `<div class="tier"><span>${esc(({ unrated: "Unrated", "<90": "Under 90", "90-95": "90 to 95", "95-98": "95 to 98", "98+": "98 and up" })[t.tier] || t.tier)}</span>
+          <div class="pair"><div class="track"><div class="real" style="width:${t.actually_drafted * 100}%"></div></div>
+          <div class="track"><div class="model" style="width:${t.model_says * 100}%"></div></div></div>
+          <span class="nums">${pct(t.actually_drafted)} vs ${pct(t.model_says)}, ${t.freshmen} players</span></div>`).join("");
+      }
+    } else {
+      $("mStage1").textContent = "The first stage learns from every college player who saw real minutes, labeled drafted or not.";
+    }
+
+    const r = D.metrics.rank_correlation, best = D.metrics.best_model;
+    const other = best === "ridge" ? "gbm" : "ridge";
+    const name = (k) => k === "ridge" ? "Ridge regression" : "Gradient boosting";
+    $("mStage2").textContent = `${name(best)} won on the test drafts, ${fmt(r[best], 2)} to ${fmt(r[other], 2)}.` +
+      (best === "ridge" ? " With only a few hundred drafted players to learn from, the simpler model generalizes better." : "");
+
+    const K = M.shrink_games || 10;
+    $("mShrinkFormula").innerHTML = `weight on his own stats = games &divide; (games + ${K})`;
+    const w = (g) => Math.round(g / (g + K) * 100);
+    $("mShrinkText").textContent = `The rest of the weight goes to the typical line. After 8 games, a player's own numbers count for ${w(8)}%. After 20 games, ${w(20)}%. By the end of a 30-game season, ${w(30)}%.`;
+
+    let verdict;
+    if (r[best] > r.draft_slot) verdict = `On the test drafts, the model alone beat draft order: ${fmt(r[best], 2)} to ${fmt(r.draft_slot, 2)}.`;
+    else if (r.blend > r.draft_slot) verdict = `On the test drafts, draft order scored ${fmt(r.draft_slot, 2)} and the model alone ${fmt(r[best], 2)}. NBA teams rank better, but the blend scored ${fmt(r.blend, 2)}, so the model adds something they missed.`;
+    else verdict = `On the test drafts, draft order scored ${fmt(r.draft_slot, 2)}, the model ${fmt(r[best], 2)} and the blend ${fmt(r.blend, 2)}. NBA teams still rank better.`;
+    $("mTestResult").textContent = verdict;
+
+    if (R.length) {
+      const wins = R.filter((x) => x.blend > x.draft_slot).length;
+      const sure = R.filter((x) => x.ci_low > 0).length;
+      $("mRobust").textContent = `The blend beat draft order on ${wins} of ${R.length} outcomes` +
+        (sure ? `, and on ${sure} of them the edge held up across the re-samples.` : `, but on none of them did the edge clearly hold up across the re-samples, so it could be luck.`);
+    } else {
+      $("mRobust").textContent = "Run robustness.py to fill in these results.";
+    }
+
+    // Table of contents with scroll tracking
+    const secs = [...document.querySelectorAll(".m-sec")];
+    $("mToc").innerHTML = secs.map((x) => `<li><button type="button" data-sec="${x.id}">${esc(x.dataset.title)}</button></li>`).join("");
+    $("mToc").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-sec]");
+      if (b) document.getElementById(b.dataset.sec).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+    const tocBtns = () => [...document.querySelectorAll("#mToc button")];
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) tocBtns().forEach((b) => b.setAttribute("aria-current", b.dataset.sec === en.target.id));
+      });
+    }, { rootMargin: "-80px 0px -70% 0px" });
+    secs.forEach((x) => spy.observe(x));
+    document.querySelectorAll(".linkbtn[data-goto]").forEach((b) => b.addEventListener("click", () => show(b.dataset.goto)));
+  })();
+
+  // ---------- Player profiles (#player/<key>) ----------
+  const byKey = Object.fromEntries(D.board.map((p) => [p.key, p]));
+  const mockSlot = {};
+  (E.nba_order || []).forEach((t, i) => { if (D.board[i]) mockSlot[D.board[i].key] = t; });
+  const inkFor = (hex) => {
+    const h = (hex || "5B8CFF").replace("#", "");
+    const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.6 ? "#111827" : "#FFFFFF";
+  };
+  const initials = (name) => name.replace(/\b(Jr|Sr|II|III|IV)\b\.?/g, "").trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+
+  document.addEventListener("click", (e) => { if (e.target.closest("a.plink")) mainScroll = window.scrollY; });
+
+  function renderProfile(key) {
+    const p = byKey[key];
+    const el = $("profile");
+    if (!p) {
+      el.innerHTML = `<a class="back" href="#${lastTab}">Back to the board</a><p class="empty">That player isn't on the current board. He may have dropped below the minutes or games minimum.</p>`;
+      return;
+    }
+    const a = P[key] || {}, games = a.games || [], info = team(p.team);
+    const color = "#" + ((info.color || "5B8CFF").replace("#", ""));
+    const avg = averages(games);
+    const strip = avg
+      ? [["PTS", fmt(avg.pts)], ["REB", fmt(avg.reb)], ["AST", fmt(avg.ast)], ["STL", fmt(avg.stl)], ["BLK", fmt(avg.blk)],
+         ["FG%", pct1(avg.fg)], ["3P%", pct1(avg.tp)], ["FT%", pct1(avg.ft)], ["MIN", fmt(avg.min)]]
+      : [["PTS", fmt(p.ppg)], ["REB", fmt(p.rpg)], ["AST", fmt(p.apg)], ["STL", fmt(p.spg)], ["BLK", fmt(p.bpg)],
+         ["FG%", pct1(p.fg_pct)], ["3P%", pct1(p.tp_pct)], ["FT%", pct1(p.ft_per)], ["MIN", fmt(p.mpg)]];
+    const slot = mockSlot[key];
+    const bio = [
+      ["Height / weight", a.height ? `${a.height}, ${a.weight}` : esc(p.ht)],
+      ["Class", a.experience || esc(p.yr)],
+      ["Hometown", a.hometown || ""],
+      ["Conference", esc(p.conf)],
+      ["Games", avg ? avg.gp : fmt(p.gp, 0)],
+    ].filter(([, v]) => v);
+    el.innerHTML = `
+      <a class="back" href="#${lastTab}">Back to the board</a>
+      <div class="pf-banner" style="--team:${color}; --team-ink:${inkFor(color)}">
+        <div class="pf-head">
+          <div class="avatar" aria-hidden="true">${esc(initials(p.player_name))}</div>
+          <div>
+            <h1 class="pf-name">${esc(p.player_name)}</h1>
+            <div class="pf-sub">${[a.jersey ? "No. " + esc(a.jersey) : "", esc(a.position || "")].filter(Boolean).join(", ")}</div>
+            <div class="pf-team">${teamLink(p.team)}</div>
+          </div>
+        </div>
+        <dl class="pf-bio">${bio.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+      </div>
+
+      <div class="pf-strip" aria-label="Season averages">${strip.map(([k, v]) => `<div><b>${v || "-"}</b><span>${k}</span></div>`).join("")}</div>
+
+      <div class="pf-cards">
+        <div class="card">
+          <h3>The model's view</h3>
+          <dl class="kv">
+            <div><dt>Board rank</dt><dd>${p.rank}</dd></div>
+            <div><dt>Draft chance</dt><dd>${pct(p.p_drafted)}</dd></div>
+            <div><dt>Score</dt><dd>${fmt(p.board_score, 2)}</dd></div>
+            <div><dt>Value if drafted</dt><dd>${fmt(p.value_if_drafted, 2)}</dd></div>
+            <div><dt>BPM</dt><dd>${fmt(p.bpm)}</dd></div>
+            <div><dt>Recruit</dt><dd>${fmt(p.rec_score, 0)}</dd></div>
+          </dl>
+        </div>
+        <div class="card">
+          <h3>Mock draft</h3>
+          ${slot
+            ? `<div class="pick">Pick ${slot.pick}</div><p><span class="teamcell">${logo(slot.logo)}${esc(slot.team)}</span>, ${slot.round === 1 ? "first" : "second"} round</p>`
+            : `<p>${E.nba_order ? "Outside the mock draft's 60 picks." : "Mock draft not loaded."}</p>`}
+          ${a.url ? `<p style="margin-top:14px"><a href="${esc(a.url)}" target="_blank" rel="noopener">Full ESPN player page</a></p>` : ""}
+        </div>
+      </div>
+
+      <h2>Game log</h2>
+      ${games.length
+        ? `<div class="tablewrap">${logTable(games)}</div>`
+        : `<p class="empty">Game logs are loaded for the top 100 players on the board. Season stats above are from Barttorvik.</p>`}`;
+    document.title = `${p.player_name} | ${D.site.name}`;
+  }
+
+  const baseTitle = document.title;
+  function route() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h.startsWith("player/")) {
+      renderProfile(h.slice(7));
+      $("mainView").hidden = true; $("profile").hidden = false;
+      window.scrollTo({ top: 0 });
+    } else {
+      const wasProfile = !$("profile").hidden;
+      $("profile").hidden = true; $("mainView").hidden = false;
+      document.title = baseTitle;
+      const id = tabs.some((t) => t.getAttribute("aria-controls") === h) ? h : lastTab;
+      show(id, false, true);
+      if (wasProfile) window.scrollTo({ top: mainScroll });
+    }
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
