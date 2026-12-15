@@ -40,6 +40,20 @@ SHRINK_GAMES = 10
 TRAINING_SHRINK = "short"
 SHORT_SEASON_GAMES = 15
 
+# How the value model is trained. "log" trains on log(1 + VORP), which keeps a few star
+# outcomes from dominating (more accurate in target_check.py). "raw" is the original.
+VALUE_TRANSFORM = "log"
+
+# International players (birthplace outside the US on ESPN) usually have placeholder
+# recruiting ratings on Barttorvik (often 99). Their rating is replaced with this neutral
+# value unless data/current_overrides.csv gives one.
+INTL_REC_DEFAULT = 90.0
+
+# Discount on projected value for bigs (6-9 and up), to correct the modern-era lean the
+# model can't learn on its own. 1.0 = no discount. Set from calibrate_bigs.py.
+BIG_DISCOUNT = 1.0
+BIG_INCHES = 81
+
 # Be polite to Basketball Reference: it blocks clients above ~20 requests/minute.
 BREF_SLEEP_SECONDS = 4.0
 USER_AGENT = "Mozilla/5.0 (personal research project; draft model)"

@@ -515,6 +515,7 @@
           <h3>Stage 2: how good if drafted</h3>
           <p>The second stage only looks at players who were drafted and predicts their four-year value. Two models compete again: ridge regression, a straightforward weighted sum of the features, and gradient boosting, which can find interactions between them.</p>
           <p id="mStage2"></p>
+          <p id="mLogNote"></p>
           <p>Why not use only this stage? Because a model trained on drafted players has never seen the thousands of productive college players who went undrafted. On its own, it treated every efficient, unrated big man from a small school like the rare one who made it. That's selection bias, and stage 1 exists to correct it.</p>
         </article>
 
@@ -555,6 +556,7 @@
           <p><strong>The target punished teams for playing their picks.</strong> The first version used raw VORP. About 42% of drafted players finished with negative four-year VORP, often high picks on rebuilding teams, so a lottery pick who played a lot ranked below a second-rounder who never played. Draft slot correlated 0.67 with minutes but only 0.24 with raw VORP. Counting each below-replacement season as zero fixed it.</p>
           <p><strong>The board loved unrated big men from small schools.</strong> The value model had only ever seen drafted players, so it couldn't tell a productive unrated center apart from the rare one who made it. Adding stage 1, trained on everyone, fixed it.</p>
           <p><strong>The recruiting column was backwards.</strong> I read Barttorvik's recruiting field as a rank, where lower is better, and gave unrated players a 150. It's actually a rating where higher is better, so every unrated player looked like the top recruit in the country.</p>
+          <p><strong>International pros looked like elite high school recruits.</strong> Barttorvik gives players who come from European pro leagues placeholder recruiting ratings, and Johann Grünloh and Thijs De Ridder both showed up at 99, the same as the top American recruits. Worse, current players' ages were estimated from class year, so De Ridder, a former pro in Spain who turned 23 during his first college season, was treated as a 20-year-old sophomore. International players are now flagged from their ESPN birthplace, get a neutral recruiting rating, and use real birthdates when they're known.</p>
           <p><strong>The consensus No. 1 recruit ranked 39th.</strong> Tyran Stokes, the top recruit in the 2026 class, landed outside the top 100 on the first board and 39th after adding stage 1, with only a 44% draft chance. Eight games of early-season stats were outweighing everything known about him coming in. Two fixes followed: an extra signal for elite recruiting ratings, and the early-season blending described above.</p>
         </article>
 
@@ -565,6 +567,14 @@
           <p><strong>Judging stats against players of the same height.</strong> Measuring a 7-footer's block rate against other 7-footers, instead of against point guards, seemed like a natural fix for the big-man lean. It didn't reduce it, and accuracy across all drafts didn't change (0.397 against 0.398), so it was dropped.</p>
           <p><strong>Rewarding bigs who shoot threes.</strong> The modern NBA wants big men who can space the floor, so the model was given separate three-point and free throw signals for players 6'9" and up, plus a version that weighted recent drafts more. Accuracy dropped in both (0.395 and 0.387, against 0.398). One piece held up: bigs who took more threes in college did become more valuable NBA players, even though their college shooting percentage didn't predict it. Willingness to shoot seems to matter more than early accuracy.</p>
           <p>There's a catch in that test. A stretch big's biggest value is spacing: he pulls a defender away from the basket and makes it easier for teammates to score. That shows up in his team's results, not his own box score, and the outcome here is built from box scores. So the test may be blind to the very thing it was looking for.</p>
+        </article>
+
+        <article class="m-sec" id="m-bigs" data-title="The big-man question">
+          <h3>The big-man question</h3>
+          <p>Next to most mock drafts, this board ranked a lot of big men high. Splitting history by era showed why that's a real problem: for the 2010 to 2015 drafts the model ranked bigs (6'9" and up) about right, but for 2016 to 2022 it ranked them about two spots too high per class. The NBA moved toward spacing and switching, and NBA teams adjusted. The model, learning from all thirteen drafts at once, didn't.</p>
+          <p>Five ways of letting the model learn the shift on its own all failed: judging stats against players of the same height, separate shooting signals for bigs, weighting recent drafts more, a "modern big" signal, and two different training targets.</p>
+          <p>The last of those taught the most. Training on a compressed version of value, so a handful of star outcomes count for less, made the model more accurate overall and was kept. But it pushed bigs even higher. The stars pulling averages up were mostly guards and wings. Bigs have higher floors, and guards and wings have higher ceilings, which is an old scouting line showing up in the data.</p>
+          <p id="mBigFix"></p>
         </article>
 
         <article class="m-sec" id="m-limits" data-title="Limitations">
@@ -929,6 +939,14 @@
     const name = (k) => k === "ridge" ? "Ridge regression" : "Gradient boosting";
     $("mStage2").textContent = `${name(best)} won on the test drafts, ${fmt(r[best], 2)} to ${fmt(r[other], 2)}.` +
       (best === "ridge" ? " With only a few hundred drafted players to learn from, the simpler model generalizes better." : "");
+
+    $("mLogNote").textContent = M.value_transform === "log"
+      ? "It's trained on a compressed version of value, log(1 + value), so a few star outcomes don't dominate what it learns. That made it more accurate on every test."
+      : "";
+    const bd = M.big_discount ?? 1;
+    $("mBigFix").textContent = bd < 1
+      ? `So the correction is applied directly: modern bigs' projected value is multiplied by ${bd}. The number was calibrated on the 2016 to 2022 drafts, and it was chosen because it improved accuracy on those drafts without hurting accuracy overall.`
+      : "A direct correction, a calibrated discount on modern bigs' projected value, was tested as well. It isn't switched on right now.";
 
     const K = M.shrink_games || 10;
     $("mShrinkFormula").innerHTML = `weight on his own stats = games &divide; (games + ${K})`;

@@ -13,9 +13,9 @@
   "n_test": 194,
   "rank_correlation": {
     "draft_slot": 0.467,
-    "ridge": 0.42,
-    "gbm": 0.374,
-    "blend": 0.508
+    "ridge": 0.437,
+    "gbm": 0.422,
+    "blend": 0.509
   },
   "rotation_auc": {
     "draft_slot": 0.817,

@@ -1,0 +1,16 @@
+Accuracy = within-class rank correlation (higher is better). Bigs were 40% of the actual top 14 in 2016-2022.
+
+          all drafts  2016-22  bigs gap 2016-22 bigs in model top 14, 2016-22 bigs in current top 14
+discount                                                                                            
+1.00          0.4173   0.3982              2.53                           51%                    57%
+0.95          0.4170   0.3977              2.01                           50%                    57%
+0.90          0.4164   0.3966              1.51                           46%                    57%
+0.85          0.4181   0.3996              0.87                           44%                    57%
+0.80          0.4172   0.3981              0.16                           42%                    57%
+0.75          0.4148   0.3936             -0.56                           40%                    50%
+0.70          0.4141   0.3922             -1.43                           37%                    50%
+0.65          0.4111   0.3867             -2.37                           31%                    50%
+0.60          0.4069   0.3790             -3.31                           28%                    43%
+
+Best discount that doesn't hurt all-draft accuracy: 0.85
+Set BIG_DISCOUNT = 0.85 in config.py, then run big_board.py and build_site.py.

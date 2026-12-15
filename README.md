@@ -43,6 +43,14 @@ Experiments (each compares a change against the current model, leave-one-draft-o
 python position_check.py      # is the model biased by height? does height-relative scoring fix it?
 python shooting_check.py      # do three-point signals for bigs help?
 python games_check.py         # does blending short college seasons (Wiseman's 3 games) help?
+python bigs_check.py          # is the model overrating bigs in the modern era?
+python era_check.py           # can recency or a "modern big" signal fix it? (no)
+python target_check.py        # log value or class-rank training targets
+python calibrate_bigs.py      # calibrates BIG_DISCOUNT for modern bigs
+
+Current players: data/current_overrides.csv holds real birthdates (and optional recruiting
+ratings) for current players. International players are flagged from their ESPN birthplace and
+get INTL_REC_DEFAULT instead of Barttorvik's placeholder rating.
 python big_board.py           # live 2027 board
 python fetch_espn.py          # ESPN team links, schedules, NBA standings, bios and game logs (~1 min)
 python build_site.py          # website in docs/index.html

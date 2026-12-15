@@ -1,0 +1,14 @@
+Accuracy = within-class rank correlation with 4-year VORP (higher is better).
+Bigs gap: positive = bigs ranked too high.
+For reference, bigs were 40% of the actual top 14 in 2016-2022.
+
+            all drafts  test 2019-22  2016-22  bigs gap, all  bigs gap, 2016-22 bigs in model top 14, 2016-22 bigs in current top 14
+version                                                                                                                             
+current          0.407         0.411    0.392           0.78               2.03                           47%                    64%
+log value        0.417         0.422    0.398           1.34               2.53                           51%                    64%
+class rank       0.415         0.420    0.399           1.94               3.06                           51%                    64%
+
+Current top 14 under each version (* = 6-9 or taller):
+  current     Caleb Holt, Luigi Suigo*, Quentin Coleman, Patrick Ngongba*, Malachi Moreno*, Johann Grünloh*, Tyran Stokes, Thijs De Ridder*, Toni Bryant*, Bruce Branch III*, Jordan Smith Jr., Flory Bidunga*, Roko Prkačin, Adonis Ratliff*
+  log value   Caleb Holt, Luigi Suigo*, Quentin Coleman, Johann Grünloh*, Malachi Moreno*, Tyran Stokes, Patrick Ngongba*, Thijs De Ridder*, Toni Bryant*, Bruce Branch III*, Flory Bidunga*, Jordan Smith Jr., Adonis Ratliff*, Roko Prkačin
+  class rank  Caleb Holt, Quentin Coleman, Luigi Suigo*, Johann Grünloh*, Malachi Moreno*, Tyran Stokes, Thijs De Ridder*, Patrick Ngongba*, Toni Bryant*, Flory Bidunga*, Adonis Ratliff*, Bruce Branch III*, Roko Prkačin, Jordan Smith Jr.

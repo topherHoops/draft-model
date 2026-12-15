@@ -26,7 +26,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from config import (OUTPUTS, PROCESSED, SHORT_SEASON_GAMES, SHRINK_GAMES, TARGET, TEST_DRAFTS,
-                    TRAIN_DRAFTS, TRAINING_SHRINK)
+                    TRAIN_DRAFTS, TRAINING_SHRINK, VALUE_TRANSFORM)
 from features import FEATURES, shrink_stats
 from priors import load_priors
 
@@ -67,8 +67,12 @@ def main():
     lines.append(f"Within-class rank correlation with {TARGET} (higher is better):")
     lines.append(f"  draft slot (what NBA teams did): {class_spearman(test, 'draft_slot_score'):.3f}")
 
+    # Train on log(1 + value) if configured; rankings are unaffected by the transform.
+    fwd = np.log1p if VALUE_TRANSFORM == "log" else (lambda v: v)
+    if VALUE_TRANSFORM == "log":
+        lines.insert(0, "Value model trained on log(1 + value).")
     for name, m in models.items():
-        m.fit(X_tr, train[TARGET])
+        m.fit(X_tr, fwd(train[TARGET]))
         test[f"pred_{name}"] = m.predict(X_te)
         lines.append(f"  {name:<5} stats model:              {class_spearman(test, f'pred_{name}'):.3f}")
 
@@ -112,10 +116,11 @@ def main():
     dis[cols].head(30).to_csv(OUTPUTS / "biggest_disagreements.csv", index=False)
 
     # Refit the better model on all labeled drafts for the live board.
-    final = models[best].fit(df[feats], df[TARGET])
+    final = models[best].fit(df[feats], fwd(df[TARGET]))
     age_by_class = df.groupby("class_num")["draft_age"].median().to_dict() if "draft_age" in feats else {}
     with open(OUTPUTS / "model.pkl", "wb") as f:
-        pickle.dump({"model": final, "features": feats, "age_by_class": age_by_class, "name": best}, f)
+        pickle.dump({"model": final, "features": feats, "age_by_class": age_by_class, "name": best,
+                     "transform": VALUE_TRANSFORM}, f)
     lines += ["", f"Saved {best} model for the big board, features: {len(feats)}"]
 
     # Machine-readable results for the website.

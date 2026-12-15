@@ -1,0 +1,25 @@
+Rank gap for bigs (6-9 and up) by era. Positive = overrated.
+
+                  bigs  model gap  draft gap bigs in model top 14 bigs in actual top 14 bigs in draft top 14
+era                                                                                                         
+2010-2015 drafts    99      -0.59      -0.20                  36%                   36%                  39%
+2016-2022 drafts   109       2.03      -0.98                  47%                   40%                  35%
+
+Current board: bigs are 64% of the top 14.
+
+Current board: bigs are 53% of the top 30.
+
+Bigs on the current board:
+ rank             player_name       team yr   ht  gp   bpm  blk_per  rec_score  p_drafted  value_if_drafted
+    2             Luigi Suigo  Villanova Fr  7-3  10 12.15      9.5       95.0       0.77              2.57
+    4         Patrick Ngongba       Duke Jr 6-11  10 14.14      9.3       94.8       0.74              2.20
+    5          Malachi Moreno   Kentucky So  7-0  10 12.06      8.4       94.6       0.68              2.38
+    6          Johann Grünloh   Virginia So  7-0  12  9.70     12.6       99.0       0.81              1.98
+    8         Thijs De Ridder   Virginia So  6-9  12  8.77      2.6       99.0       0.74              1.77
+    9             Toni Bryant   Missouri Fr 6-10  11 10.26      9.5       96.0       0.52              2.35
+   10        Bruce Branch III        BYU Fr  6-9  11  2.27      4.3       99.2       0.71              1.69
+   12           Flory Bidunga Louisville Jr  6-9  11 12.11      5.4       97.4       0.58              1.91
+   14          Adonis Ratliff        USC Fr 6-11  12 10.53      8.0       96.2       0.46              2.10
+   15       Marcus Spears Jr.      Texas Fr  6-9  11  3.64      7.2       99.0       0.55              1.36
+   17         Motiejus Krivas    Arizona Sr  7-2  11 15.23      9.8       73.2       0.55              1.19
+   23 Joaquim Boumtje Boumtje       Duke Fr  7-2  10  4.65      4.9       94.4       0.34              1.26

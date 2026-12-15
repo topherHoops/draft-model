@@ -16,7 +16,7 @@ import re
 
 import pandas as pd
 
-from config import OUTPUTS, PROCESSED, ROOT, SHRINK_GAMES
+from config import BIG_DISCOUNT, OUTPUTS, PROCESSED, ROOT, SHRINK_GAMES, VALUE_TRANSFORM
 from features import FEATURES
 from fetch_espn import player_key
 
@@ -81,7 +81,8 @@ def main():
         "disagreements": records(dis),
         "espn": espn,
         "robustness": robustness,
-        "method": {"features": FEATURES, "shrink_games": SHRINK_GAMES, "value_scale": scale},
+        "method": {"features": FEATURES, "shrink_games": SHRINK_GAMES, "value_scale": scale,
+                   "big_discount": BIG_DISCOUNT, "value_transform": VALUE_TRANSFORM},
     }
     # Escape "</" so player names can never close the script tag early.
     payload = json.dumps(data).replace("</", "<\\/")

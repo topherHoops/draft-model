@@ -1,0 +1,16 @@
+Accuracy = within-class rank correlation (higher is better). Bigs gap: positive = overrated.
+For reference, bigs were 40% of the actual top 14 in 2016-2022.
+
+           all drafts  2016-22  bigs gap 2016-22 bigs in model top 14, 2016-22 bigs in current top 14
+version                                                                                              
+current         0.407    0.392              2.03                           47%                    64%
+recency         0.402    0.388              2.10                           49%                    64%
+big x era       0.401    0.383              2.13                           50%                    64%
+both            0.397    0.379              2.37                           52%                    64%
+
+Current top 14 under each version:
+  current    Caleb Holt, Luigi Suigo*, Quentin Coleman, Patrick Ngongba*, Malachi Moreno*, Johann Grünloh*, Tyran Stokes, Thijs De Ridder*, Toni Bryant*, Bruce Branch III*, Jordan Smith Jr., Flory Bidunga*, Roko Prkačin, Adonis Ratliff*
+  recency    Luigi Suigo*, Caleb Holt, Malachi Moreno*, Patrick Ngongba*, Johann Grünloh*, Quentin Coleman, Tyran Stokes, Thijs De Ridder*, Toni Bryant*, Bruce Branch III*, Flory Bidunga*, Roko Prkačin, Adonis Ratliff*, Jordan Smith Jr.
+  big x era  Caleb Holt, Luigi Suigo*, Quentin Coleman, Malachi Moreno*, Patrick Ngongba*, Johann Grünloh*, Tyran Stokes, Thijs De Ridder*, Toni Bryant*, Bruce Branch III*, Jordan Smith Jr., Flory Bidunga*, Roko Prkačin, Adonis Ratliff*
+  both       Luigi Suigo*, Caleb Holt, Malachi Moreno*, Patrick Ngongba*, Quentin Coleman, Johann Grünloh*, Tyran Stokes, Toni Bryant*, Thijs De Ridder*, Bruce Branch III*, Flory Bidunga*, Roko Prkačin, Adonis Ratliff*, Jordan Smith Jr.
+  (* = 6-9 or taller)
