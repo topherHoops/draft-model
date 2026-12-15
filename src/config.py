@@ -37,7 +37,7 @@ SHRINK_GAMES = 10
 #   "short" blend only seasons under SHORT_SEASON_GAMES games (e.g. James Wiseman's 3 games)
 #   "all"   blend every season, exactly like the board does for current players
 # Run games_check.py to see which one predicts best before changing this.
-TRAINING_SHRINK = "none"
+TRAINING_SHRINK = "short"
 SHORT_SEASON_GAMES = 15
 
 # Be polite to Basketball Reference: it blocks clients above ~20 requests/minute.

@@ -13,13 +13,13 @@
   "n_test": 194,
   "rank_correlation": {
     "draft_slot": 0.467,
-    "ridge": 0.407,
-    "gbm": 0.35,
-    "blend": 0.498
+    "ridge": 0.42,
+    "gbm": 0.374,
+    "blend": 0.508
   },
   "rotation_auc": {
     "draft_slot": 0.817,
-    "logistic": 0.655,
-    "gbm": 0.621
+    "logistic": 0.653,
+    "gbm": 0.63
   }
 }

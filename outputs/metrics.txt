@@ -3,13 +3,13 @@ Test drafts  2019-2022: 194 players
 
 Within-class rank correlation with vorp_floor_4yr (higher is better):
   draft slot (what NBA teams did): 0.467
-  ridge stats model:              0.407
-  gbm   stats model:              0.350
-  50/50 blend of slot and ridge:   0.498
+  ridge stats model:              0.420
+  gbm   stats model:              0.374
+  50/50 blend of slot and ridge:   0.508
 
 Rotation player (3000+ minutes in 4 seasons), AUC:
   draft slot: 0.817
-  logistic: 0.655
-  gbm: 0.621
+  logistic: 0.653
+  gbm: 0.630
 
 Saved ridge model for the big board, features: 24
