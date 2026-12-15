@@ -1,6 +1,6 @@
 target,label,metric,n_test,draft_slot,model,blend,blend_minus_slot,ci_low,ci_high,blend_wins_share,model_beats_slot_share
-vorp_floor_4yr,Floored VORP (main target),rank corr,194,0.467,0.407,0.498,0.031,-0.03,0.1,0.797,0.201
-vorp_4yr,Raw VORP,rank corr,194,0.15,0.354,0.288,0.138,0.061,0.2,0.996,0.99
-bpm_per_minute,"Per-minute impact (BPM, 1,000+ min)",rank corr,141,0.114,0.356,0.303,0.189,0.08,0.292,0.998,0.977
-best_season_vorp,Best single season,rank corr,194,0.464,0.39,0.485,0.021,-0.044,0.08,0.683,0.12
-rotation_player,Rotation player (yes/no),AUC,194,0.818,0.653,0.768,-0.051,-0.083,-0.02,0.005,0.0
+vorp_floor_4yr,Floored VORP (main target),rank corr,194,0.467,0.42,0.508,0.041,-0.023,0.108,0.845,0.251
+vorp_4yr,Raw VORP,rank corr,194,0.15,0.359,0.293,0.143,0.065,0.204,0.998,0.991
+bpm_per_minute,"Per-minute impact (BPM, 1,000+ min)",rank corr,141,0.114,0.393,0.326,0.212,0.104,0.308,0.998,0.991
+best_season_vorp,Best single season,rank corr,194,0.464,0.408,0.496,0.032,-0.035,0.095,0.774,0.21
+rotation_player,Rotation player (yes/no),AUC,194,0.818,0.648,0.763,-0.055,-0.085,-0.025,0.002,0.0

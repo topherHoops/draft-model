@@ -31,8 +31,10 @@ from sklearn.metrics import roc_auc_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from config import OUTPUTS, PROCESSED, TEST_DRAFTS, TRAIN_DRAFTS
-from features import FEATURES
+from config import (OUTPUTS, PROCESSED, SHORT_SEASON_GAMES, SHRINK_GAMES, TEST_DRAFTS, TRAIN_DRAFTS,
+                    TRAINING_SHRINK)
+from features import FEATURES, shrink_stats
+from priors import load_priors
 
 MIN_MINUTES_PER_MINUTE_TARGET = 1000
 N_BOOT = 1000
@@ -73,6 +75,10 @@ def within_class_scores(test: pd.DataFrame, target: str, kind: str, rng=None) ->
 
 def main():
     df = pd.read_csv(PROCESSED / "model_data.csv")
+    if TRAINING_SHRINK != "none":  # use the same training data as train.py
+        only = pd.to_numeric(df["gp"], errors="coerce") < SHORT_SEASON_GAMES if TRAINING_SHRINK == "short" else None
+        df = shrink_stats(df, load_priors(), SHRINK_GAMES, only=only)
+        print(f"Using blended training stats ({TRAINING_SHRINK}), same as train.py.")
     if "best_season_vorp" not in df:
         raise SystemExit("model_data.csv is missing best_season_vorp. Rerun build_dataset.py first.")
     df["bpm_per_minute"] = df["bpm_4yr"].where(df["nba_minutes_4yr"] >= MIN_MINUTES_PER_MINUTE_TARGET)

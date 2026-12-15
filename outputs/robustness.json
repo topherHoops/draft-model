@@ -5,13 +5,13 @@
     "metric": "rank corr",
     "n_test": 194,
     "draft_slot": 0.467,
-    "model": 0.407,
-    "blend": 0.498,
-    "blend_minus_slot": 0.031,
-    "ci_low": -0.03,
-    "ci_high": 0.1,
-    "blend_wins_share": 0.797,
-    "model_beats_slot_share": 0.201
+    "model": 0.42,
+    "blend": 0.508,
+    "blend_minus_slot": 0.041,
+    "ci_low": -0.023,
+    "ci_high": 0.108,
+    "blend_wins_share": 0.845,
+    "model_beats_slot_share": 0.251
   },
   {
     "target": "vorp_4yr",
@@ -19,13 +19,13 @@
     "metric": "rank corr",
     "n_test": 194,
     "draft_slot": 0.15,
-    "model": 0.354,
-    "blend": 0.288,
-    "blend_minus_slot": 0.138,
-    "ci_low": 0.061,
-    "ci_high": 0.2,
-    "blend_wins_share": 0.996,
-    "model_beats_slot_share": 0.99
+    "model": 0.359,
+    "blend": 0.293,
+    "blend_minus_slot": 0.143,
+    "ci_low": 0.065,
+    "ci_high": 0.204,
+    "blend_wins_share": 0.998,
+    "model_beats_slot_share": 0.991
   },
   {
     "target": "bpm_per_minute",
@@ -33,13 +33,13 @@
     "metric": "rank corr",
     "n_test": 141,
     "draft_slot": 0.114,
-    "model": 0.356,
-    "blend": 0.303,
-    "blend_minus_slot": 0.189,
-    "ci_low": 0.08,
-    "ci_high": 0.292,
+    "model": 0.393,
+    "blend": 0.326,
+    "blend_minus_slot": 0.212,
+    "ci_low": 0.104,
+    "ci_high": 0.308,
     "blend_wins_share": 0.998,
-    "model_beats_slot_share": 0.977
+    "model_beats_slot_share": 0.991
   },
   {
     "target": "best_season_vorp",
@@ -47,13 +47,13 @@
     "metric": "rank corr",
     "n_test": 194,
     "draft_slot": 0.464,
-    "model": 0.39,
-    "blend": 0.485,
-    "blend_minus_slot": 0.021,
-    "ci_low": -0.044,
-    "ci_high": 0.08,
-    "blend_wins_share": 0.683,
-    "model_beats_slot_share": 0.12
+    "model": 0.408,
+    "blend": 0.496,
+    "blend_minus_slot": 0.032,
+    "ci_low": -0.035,
+    "ci_high": 0.095,
+    "blend_wins_share": 0.774,
+    "model_beats_slot_share": 0.21
   },
   {
     "target": "rotation_player",
@@ -61,12 +61,12 @@
     "metric": "AUC",
     "n_test": 194,
     "draft_slot": 0.818,
-    "model": 0.653,
-    "blend": 0.768,
-    "blend_minus_slot": -0.051,
-    "ci_low": -0.083,
-    "ci_high": -0.02,
-    "blend_wins_share": 0.005,
+    "model": 0.648,
+    "blend": 0.763,
+    "blend_minus_slot": -0.055,
+    "ci_low": -0.085,
+    "ci_high": -0.025,
+    "blend_wins_share": 0.002,
     "model_beats_slot_share": 0.0
   }
 ]
