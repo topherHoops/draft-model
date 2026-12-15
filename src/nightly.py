@@ -81,6 +81,13 @@ def publish() -> None:
     if c.returncode != 0:
         log("git commit failed: " + (c.stderr or c.stdout).strip()[:300])
         return
+    # Catch up with anything changed on GitHub's side first (e.g. a settings change),
+    # otherwise the push is rejected.
+    pull = git("pull", "--rebase", "--autostash")
+    if pull.returncode != 0:
+        git("rebase", "--abort")
+        log("git pull failed, so nothing was pushed: " + (pull.stderr or pull.stdout).strip()[:300])
+        return
     p = git("push")
     log("Published to GitHub." if p.returncode == 0 else "git push failed: " + p.stderr.strip()[:300])
 
