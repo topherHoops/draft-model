@@ -78,3 +78,27 @@ def build_features(bart: pd.DataFrame) -> pd.DataFrame:
     df["rec_elite"] = (df["rec_score"] - 90).clip(lower=0)
     df["name_key"] = df["player_name"].map(norm_name)
     return df
+
+
+def shrink_stats(df: pd.DataFrame, priors: pd.DataFrame, k: float, only=None) -> pd.DataFrame:
+    """Blend each player's box-score stats with the typical full-season line for his class and
+    recruiting tier. Weight on his own stats = games / (games + k). Raw stats are kept as raw_<stat>.
+
+    only: optional True/False mask of rows to blend; other rows keep their own numbers.
+    """
+    df = df.copy()
+    df["tier"] = rec_tier(df.rec_score)
+    pri = priors.copy()
+    pri.index = pd.MultiIndex.from_arrays([pri.index.get_level_values(0).astype(float),
+                                           pri.index.get_level_values(1).astype(str)])
+    keys = pd.MultiIndex.from_arrays([df["class_num"].astype(float), df["tier"].astype(str)])
+    prior = pri.reindex(keys).set_axis(df.index)
+    gp = pd.to_numeric(df["gp"], errors="coerce")
+    w = gp / (gp + k)
+    if only is not None:
+        w = w.where(only, 1.0)
+    for col in STAT_FEATURES:
+        df[f"raw_{col}"] = df[col]
+        blended = w * df[col] + (1 - w) * prior[col]
+        df[col] = blended.fillna(df[col])  # no prior available: keep his own number
+    return df

@@ -14,25 +14,13 @@ import pandas as pd
 
 from config import (BOARD_MIN_GAMES, BOARD_MIN_MINUTES_PCT, CURRENT_SEASON, OUTPUTS, RAW,
                     SHRINK_GAMES)
-from features import STAT_FEATURES, build_features, rec_tier
+from features import build_features, shrink_stats
 from pull_barttorvik import name_columns
 
 
 def shrink_early_season(pool: pd.DataFrame, priors: pd.DataFrame) -> pd.DataFrame:
-    """Blend each player's stats with the typical full-season line for his class and recruiting tier.
-
-    Weight on his own stats = games / (games + SHRINK_GAMES). Raw stats are kept as raw_<stat>.
-    """
-    pool = pool.copy()
-    pool["tier"] = rec_tier(pool.rec_score)
-    keys = pd.MultiIndex.from_arrays([pool["class_num"], pool["tier"]])
-    prior = priors.reindex(keys).set_axis(pool.index)
-    w = pool["gp"] / (pool["gp"] + SHRINK_GAMES)
-    for col in STAT_FEATURES:
-        pool[f"raw_{col}"] = pool[col]
-        blended = w * pool[col] + (1 - w) * prior[col]
-        pool[col] = blended.fillna(pool[col])  # no prior available: keep his own number
-    return pool
+    """Blend early-season stats toward the typical line for a player's class and recruiting tier."""
+    return shrink_stats(pool, priors, SHRINK_GAMES)
 
 
 def score_current():

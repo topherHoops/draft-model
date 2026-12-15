@@ -23,10 +23,10 @@ from fetch_espn import player_key
 SITE = {
     "name": "Chris Galaviz",
     "links": [
-        # {"label": "LinkedIn", "url": "https://www.linkedin.com/in/christopher-galaviz/"},
-        # {"label": "X", "url": "https://x.com/topherHoops"},
+        # {"label": "LinkedIn", "url": "https://www.linkedin.com/in/your-profile"},
+        # {"label": "Resume", "url": "resume.pdf"},
     ],
-    "repo": "",  # e.g. "https://github.com/topherHoops/draft-model"
+    "repo": "",  # e.g. "https://github.com/yourname/draft-model"
 }
 BOARD_ROWS = 300  # how many players to put on the site
 

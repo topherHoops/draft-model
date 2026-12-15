@@ -1,0 +1,23 @@
+Average rank gap by height group, 2010-2022 drafts (leave one draft out)
+Positive = ranked too high (overrated), negative = ranked too low (underrated).
+
+                        players  avg_value  gap_draft  gap_raw_model  gap_relative_model
+hgroup                                                                                  
+Guards (6-3 and under)       95       1.69      -0.85           0.27               -0.71
+Wings (6-4 to 6-8)          324       1.25       0.64          -0.47               -0.32
+Bigs (6-9 and up)           208       1.69      -0.61           0.61                0.82
+
+Overall within-class rank correlation with the outcome (higher is better):
+  all drafts 2010-2022   draft order 0.516   raw model 0.398   relative model 0.397
+  test drafts 2019-2022  draft order 0.467   raw model 0.392   relative model 0.423
+
+Bigs the raw model overrated most:
+ draft_year  pick         nba_name   ht  actual_rank  gap_raw  gap_relative
+       2017  26.0   Caleb Swanigan  6-9         41.5     39.5          39.5
+       2020   2.0    James Wiseman  7-1         40.5     39.5          39.5
+       2016  37.0   Chinanu Onuaku 6-10         35.5     32.5          31.5
+       2012  38.0    Quincy Miller  6-9         42.5     30.5          31.5
+       2020  57.0     Reggie Perry 6-10         40.5     30.5          31.5
+       2014  21.0     Mitch McGary 6-10         34.5     30.5          28.5
+       2016  25.0    Brice Johnson 6-10         35.5     29.5          24.5
+       2020  32.0 Vernon Carey Jr. 6-10         40.5     28.5          27.5

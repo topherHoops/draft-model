@@ -558,6 +558,15 @@
           <p><strong>The consensus No. 1 recruit ranked 39th.</strong> Tyran Stokes, the top recruit in the 2026 class, landed outside the top 100 on the first board and 39th after adding stage 1, with only a 44% draft chance. Eight games of early-season stats were outweighing everything known about him coming in. Two fixes followed: an extra signal for elite recruiting ratings, and the early-season blending described above.</p>
         </article>
 
+        <article class="m-sec" id="m-tested" data-title="Ideas that didn't pan out">
+          <h3>Ideas that didn't pan out</h3>
+          <p>Not every idea made the model better. Each of these was tested by predicting every draft from 2010 to 2022 with a model trained on the other drafts, and kept only if it improved accuracy across all 13 classes.</p>
+          <p><strong>Does the model overrate big men?</strong> Next to Bleacher Report's mock, this board likes a lot more bigs. Historically, though, the model ranked players 6'9" and up only about half a spot too high per draft class, while NBA teams ranked them about half a spot too low, even though bigs produced as much early-career value as guards and more than wings. The lean toward bigs is mostly a deliberate disagreement with how teams have drafted, not a bug.</p>
+          <p><strong>Judging stats against players of the same height.</strong> Measuring a 7-footer's block rate against other 7-footers, instead of against point guards, seemed like a natural fix for the big-man lean. It didn't reduce it, and accuracy across all drafts didn't change (0.397 against 0.398), so it was dropped.</p>
+          <p><strong>Rewarding bigs who shoot threes.</strong> The modern NBA wants big men who can space the floor, so the model was given separate three-point and free throw signals for players 6'9" and up, plus a version that weighted recent drafts more. Accuracy dropped in both (0.395 and 0.387, against 0.398). One piece held up: bigs who took more threes in college did become more valuable NBA players, even though their college shooting percentage didn't predict it. Willingness to shoot seems to matter more than early accuracy.</p>
+          <p>There's a catch in that test. A stretch big's biggest value is spacing: he pulls a defender away from the basket and makes it easier for teammates to score. That shows up in his team's results, not his own box score, and the outcome here is built from box scores. So the test may be blind to the very thing it was looking for.</p>
+        </article>
+
         <article class="m-sec" id="m-limits" data-title="Limitations">
           <h3>Limitations</h3>
           <ul>

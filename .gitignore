@@ -1,4 +1,9 @@
+# Downloaded and cached raw data (not ours to republish)
 data/raw/
-outputs/model.pkl
-__pycache__/
+# Python and Mac clutter
 .venv/
+__pycache__/
+.DS_Store
+# Large or machine-specific outputs
+outputs/*.pkl
+logs/

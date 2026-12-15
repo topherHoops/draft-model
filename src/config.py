@@ -32,6 +32,13 @@ BOARD_MIN_MINUTES_PCT = 40.0  # Barttorvik Min% (share of team minutes)
 # and the rest goes to the typical full-season line for his class and recruiting tier.
 # At 10, stats count 50% after 10 games and about 75% after 30.
 SHRINK_GAMES = 10
+# Apply the same blending to the historical training data?
+#   "none"  train on players' actual college stats (original behavior)
+#   "short" blend only seasons under SHORT_SEASON_GAMES games (e.g. James Wiseman's 3 games)
+#   "all"   blend every season, exactly like the board does for current players
+# Run games_check.py to see which one predicts best before changing this.
+TRAINING_SHRINK = "none"
+SHORT_SEASON_GAMES = 15
 
 # Be polite to Basketball Reference: it blocks clients above ~20 requests/minute.
 BREF_SLEEP_SECONDS = 4.0

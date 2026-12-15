@@ -1,0 +1,27 @@
+Accuracy (within-class rank correlation, higher is better) and rank gaps
+(positive gap = ranked too high). Shooting bigs: 2+ threes per 40 minutes (81 players). Non-shooting bigs: under 0.5 (79 players).
+
+                          all drafts  test 2019-22  gap bigs  gap non-shooting bigs  gap shooting bigs
+version                                                                                               
+current                        0.398         0.392      0.61                   0.18               0.44
++ big shooting                 0.395         0.380      1.14                  -0.20               0.56
++ big shooting + recency       0.387         0.369      1.33                  -0.58               1.64
+
+What the model learned (standardized ridge weights, positive = more value):
+  big_tpa40      +0.145
+  big_tp_steady  -0.263
+  big_ft         -0.284
+  tpa_per40      +0.034
+  tp_steady      -0.021
+  ft_per         +0.330
+
+The bigs the current model overrated most, and their gap in each version:
+ draft_year  pick         nba_name   ht  tpa_per40  current  + big shooting  + big shooting + recency
+       2017  26.0   Caleb Swanigan  6-9        3.0     39.5            30.5                      29.5
+       2020   2.0    James Wiseman  7-1        0.6     39.5            39.5                      39.5
+       2016  37.0   Chinanu Onuaku 6-10        0.1     32.5            32.5                      31.5
+       2012  38.0    Quincy Miller  6-9        3.0     30.5            29.5                      30.5
+       2020  57.0     Reggie Perry 6-10        2.9     30.5            29.5                      30.5
+       2014  21.0     Mitch McGary 6-10        0.4     30.5            30.5                      30.5
+       2016  25.0    Brice Johnson 6-10        0.0     29.5            20.5                      20.5
+       2020  32.0 Vernon Carey Jr. 6-10        1.1     28.5            28.5                      28.5

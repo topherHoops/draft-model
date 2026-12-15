@@ -38,6 +38,11 @@ python build_dataset.py       # rerun to add ages
 python train.py               # stage 2: value if drafted; writes outputs/metrics.txt
 python train_draft_prob.py    # stage 1: chance of being drafted at all
 python robustness.py          # same comparison on 4 other outcomes, with bootstrap ranges
+
+Experiments (each compares a change against the current model, leave-one-draft-out):
+python position_check.py      # is the model biased by height? does height-relative scoring fix it?
+python shooting_check.py      # do three-point signals for bigs help?
+python games_check.py         # does blending short college seasons (Wiseman's 3 games) help?
 python big_board.py           # live 2027 board
 python fetch_espn.py          # ESPN team links, schedules, NBA standings, bios and game logs (~1 min)
 python build_site.py          # website in docs/index.html
@@ -60,6 +65,12 @@ The site doesn't update itself. To refresh it:
 3. Push the `docs` folder to GitHub to publish.
 
 The models don't need retraining for a refresh; only rerun `train.py` and `train_draft_prob.py` when the historical data or features change.
+
+## Nightly updates
+
+`bash install_nightly.sh` sets the Mac to run `src/nightly.py` every night at 11:59 PM: it opens the Barttorvik download in your browser, runs `refresh.py`, and pushes the `docs` folder to GitHub if the project is a repo. Logs go to `logs/nightly.log`. Turn it off with `bash install_nightly.sh remove`.
+
+The Mac has to be awake, plugged in and logged in at 11:59 PM. If it's asleep, the update runs as soon as it wakes. The first run may ask for permission to read your Downloads folder, so do a test run while you're at the computer (`launchctl start com.draftmodel.nightly`).
 
 ## Website
 

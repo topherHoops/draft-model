@@ -25,8 +25,10 @@ from sklearn.metrics import roc_auc_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from config import OUTPUTS, PROCESSED, TARGET, TEST_DRAFTS, TRAIN_DRAFTS
-from features import FEATURES
+from config import (OUTPUTS, PROCESSED, SHORT_SEASON_GAMES, SHRINK_GAMES, TARGET, TEST_DRAFTS,
+                    TRAIN_DRAFTS, TRAINING_SHRINK)
+from features import FEATURES, shrink_stats
+from priors import load_priors
 
 
 
@@ -41,6 +43,10 @@ def class_spearman(df: pd.DataFrame, score_col: str) -> float:
 
 def main():
     df = pd.read_csv(PROCESSED / "model_data.csv")
+    if TRAINING_SHRINK != "none":
+        only = pd.to_numeric(df["gp"], errors="coerce") < SHORT_SEASON_GAMES if TRAINING_SHRINK == "short" else None
+        df = shrink_stats(df, load_priors(), SHRINK_GAMES, only=only)
+        print(f"Training stats blended toward class/tier averages ({TRAINING_SHRINK}).")
     feats = [f for f in FEATURES if f in df.columns]
     if "draft_age" not in feats:
         print("Note: no draft_age column, training without age. Run pull_ages.py then build_dataset.py.")
